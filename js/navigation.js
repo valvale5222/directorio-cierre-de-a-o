@@ -54,8 +54,8 @@ function go(n, quiet) {
     const a = ACTS[na - 1], ov = $('#actov');
     $('#avN').textContent = ''; $('#avT').innerHTML = `<span>${a.t}</span>`;
     ov.className = `actov b${na} ${na > pa ? 'fw' : 'bk'}`; void ov.offsetWidth; ov.classList.add('run');
-    clearTimeout(ov._t); ov._t = setTimeout(() => ov.classList.remove('run'), 1500);
-    BUSY = true; setTimeout(() => { BUSY = false; sw(); }, 220);
+    clearTimeout(ov._t); ov._t = setTimeout(() => ov.classList.remove('run'), 950);
+    BUSY = true; setTimeout(() => { BUSY = false; sw(); }, 140);
   } else sw();
 }
 

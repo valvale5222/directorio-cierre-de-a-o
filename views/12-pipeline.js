@@ -24,8 +24,7 @@ DC.mount(`
     <div class="rcol">
       <div class="panel plist a" style="--i:4">
         <div class="plh">
-          <span class="label">Principales oportunidades</span>
-          <b>Proyectos con importe desde $${N(DATA.pipelineMontoMin * 1000)}k</b>
+          <b>Principales oportunidades · mayores a $${N(DATA.pipelineMontoMin * 1000)}k</b>
           <em id="plCnt"></em>
         </div>
         <div class="pth"><span>Cliente · proyecto</span><span>Importe</span><span>Cierre</span><span>Prob.</span></div>

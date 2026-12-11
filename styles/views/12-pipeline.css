@@ -72,3 +72,11 @@
 #plist .pr .pp{font-size:16px;padding:4px 0}
 .s10 .body{grid-template-columns:1fr 620px}
 .pth,#plist .pr{grid-template-columns:minmax(0,1fr) 108px 64px 58px;column-gap:10px}
+
+/* encabezado de la tabla en azul sutil: título + cantidad dinámica */
+.plist{padding-top:0;overflow:hidden}
+.plist .plh{margin:0 -18px;padding:18px 28px 14px;background:linear-gradient(180deg,#EAF4FE,#F3F8FE);border-bottom:1px solid #D6E7F8;border-radius:24px 24px 0 0}
+.plist .plh b{font:700 22px Poppins;color:#0B3B6E}
+.plist .plh em{font:600 18px Inter;color:#2B6CB0}
+.pth{background:#F3F8FE;margin:0 -18px;padding-left:28px;padding-right:28px;border-bottom:2px solid #D6E7F8}
+.pth span{color:#3B6EA5}

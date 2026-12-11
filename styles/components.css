@@ -395,3 +395,8 @@
 .pdph.em .slot svg{width:44px;height:44px}
 .actov .k:empty{display:none}
 .actov .t{margin-top:0}
+
+/* transición de bloque más ágil */
+.actov.run{animation-duration:.95s}
+.actov.run.fw.b1 .q1,.actov.run.fw.b2 .q2,.actov.run.fw.b3 .q3,.actov.run.fw.b4 .q4{animation-duration:.5s;animation-delay:.1s}
+.actov.run.bk.b1 .q2,.actov.run.bk.b2 .q3,.actov.run.bk.b3 .q4{animation-duration:.4s;animation-delay:.08s}

@@ -210,3 +210,16 @@
 .dvsel{grid-template-columns:repeat(2,minmax(0,1fr))}
 .dvsel button{padding:11px 18px}
 .dvsel b{white-space:nowrap}
+
+/* ---------- ritmo más ágil: secuencia general y apertura de fichas ---------- */
+.dvc{transition:width .5s var(--ease),box-shadow .4s,transform .4s var(--ease)}
+.dvrow:not(.o1):not(.o2) .dvg{transition-delay:.15s}
+.dvx.in{animation:dvIn .4s var(--ease) .18s forwards}
+.dvrow.o1 .c2 .dvcol,.dvrow.o2 .c1 .dvcol{transition-delay:.12s}
+.dvf.go .dvbar i{transition:width .6s var(--ease) calc(var(--k) * 50ms + .1s)}
+.dvf.go .dvrib{animation:dvRib .7s var(--ease) .4s both}
+.dvf.go .dvbdg{animation:dvFade .35s var(--ease) .85s forwards}
+.dvf.go .dvop{animation:dvOp .45s var(--ease) both}
+.dvf.go .dvop:nth-of-type(1){animation-delay:.95s}
+.dvf.go .dvop:nth-of-type(2){animation-delay:1.05s}
+.dvf.go .dvoh{animation:dvIn .45s var(--ease) 1.2s both}
