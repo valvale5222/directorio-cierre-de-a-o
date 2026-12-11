@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <!-- Zona Norte · arándanos y palta (ilustración provisional, reemplazable por fotografía) -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B3B3A"/><stop offset="1" stop-color="#0F766E"/></linearGradient>
+    <radialGradient id="bb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7C8FE0"/><stop offset=".55" stop-color="#3B4AA8"/><stop offset="1" stop-color="#1E2560"/></radialGradient>
+    <radialGradient id="av" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#E9F5B8"/><stop offset=".7" stop-color="#B7D66A"/><stop offset="1" stop-color="#6E9A2E"/></radialGradient>
+    <radialGradient id="pit" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#C98B52"/><stop offset="1" stop-color="#6B3B1A"/></radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <circle cx="560" cy="60" r="160" fill="#2EC4A6" opacity=".12"/>
+  <path d="M-20 330 C120 280 260 360 420 310 S640 300 680 320 V420 H-20Z" fill="#082E2D" opacity=".55"/>
+  <!-- palta -->
+  <g transform="translate(400 150) rotate(-18)">
+    <path d="M0 -105 C55 -105 92 -20 92 40 C92 98 50 128 0 128 C-50 128 -92 98 -92 40 C-92 -20 -55 -105 0 -105Z" fill="#2F5D1E"/>
+    <path d="M0 -92 C46 -92 78 -18 78 40 C78 88 42 114 0 114 C-42 114 -78 88 -78 40 C-78 -18 -46 -92 0 -92Z" fill="url(#av)"/>
+    <circle cx="0" cy="48" r="40" fill="url(#pit)"/>
+    <ellipse cx="-12" cy="34" rx="10" ry="6" fill="#fff" opacity=".35"/>
+  </g>
+  <!-- arándanos -->
+  <g>
+    <g transform="translate(170 250)"><circle r="54" fill="url(#bb)"/><path d="M-12 -40 l12 -9 12 9 -5 12 h-14z" fill="#1A1F4E" opacity=".8"/><circle cx="-18" cy="-18" r="10" fill="#fff" opacity=".18"/></g>
+    <g transform="translate(260 290)"><circle r="44" fill="url(#bb)"/><path d="M-10 -32 l10 -8 10 8 -4 10 h-12z" fill="#1A1F4E" opacity=".8"/><circle cx="-14" cy="-14" r="8" fill="#fff" opacity=".18"/></g>
+    <g transform="translate(110 320)"><circle r="40" fill="url(#bb)"/><path d="M-9 -29 l9 -7 9 7 -4 9 h-10z" fill="#1A1F4E" opacity=".8"/></g>
+    <g transform="translate(225 195)"><circle r="36" fill="url(#bb)"/><path d="M-8 -26 l8 -6 8 6 -3 8 h-10z" fill="#1A1F4E" opacity=".8"/></g>
+    <g transform="translate(320 330)"><circle r="30" fill="url(#bb)"/></g>
+  </g>
+  <path d="M60 150 C90 110 140 100 180 120" stroke="#5EEAD4" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>
+  <path d="M150 112 c18 -22 46 -26 64 -14 c-16 20 -44 26 -64 14z" fill="#34D399" opacity=".75"/>
+</svg>

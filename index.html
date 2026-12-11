@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050B1C">
+<title>Directorio Comercial · Resultados 2026 · Perspectiva 2027</title>
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preload" as="image" href="assets/img/cover.jpg">
+<link rel="preload" as="image" href="assets/img/institucional/logo-comercial-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- estilos globales y de componentes -->
+<link rel="stylesheet" href="styles/global.css">
+<link rel="stylesheet" href="styles/components.css">
+<link rel="stylesheet" href="styles/nav-wheel.css">
+<link rel="stylesheet" href="styles/race-chart.css">
+<!-- estilos específicos por vista -->
+<link rel="stylesheet" href="styles/views/01-portada.css">
+<link rel="stylesheet" href="styles/views/02-resultado.css">
+<link rel="stylesheet" href="styles/views/03-territorio.css">
+<link rel="stylesheet" href="styles/views/04-metas.css">
+<link rel="stylesheet" href="styles/views/05-cartera.css">
+<link rel="stylesheet" href="styles/views/06-negocio.css">
+<link rel="stylesheet" href="styles/views/07-hitos-gestion.css">
+<link rel="stylesheet" href="styles/views/08-casos.css">
+<link rel="stylesheet" href="styles/views/09-diversificacion.css">
+<link rel="stylesheet" href="styles/views/10-cumplimiento.css">
+<link rel="stylesheet" href="styles/views/11-agenda.css">
+<link rel="stylesheet" href="styles/views/12-pipeline.css">
+<link rel="stylesheet" href="styles/views/13-cierre.css">
+<link rel="stylesheet" href="styles/views/14-alto-valor.css">
+<link rel="stylesheet" href="styles/views/15-no-frio.css">
+<link rel="stylesheet" href="styles/views/16-por-cerrar.css">
+</head>
+<body>
+<!-- ESCENARIO 1920×1080: las vistas (views/*.js) se montan aquí, antes de #actov -->
+<div id="stage" class="dark cover">
+
+  <div class="top">
+    <nav class="acts" id="acts" aria-label="Fases de la presentación"></nav>
+  </div>
+
+  <div class="actov" id="actov"><div class="in"><div class="aviso" id="avIso"><i class="q1"></i><i class="q2"></i><i class="q3"></i><i class="q4"></i></div><div class="avtx"><div class="k" id="avN"></div><div class="t" id="avT"></div></div></div></div>
+  <div class="focus" id="focus"><div class="fsc" id="fsc"></div><div class="fbox" id="fbox"></div></div>
+  <div class="scrim" id="scrim"></div>
+  <div class="mwrap"><div class="modal" id="modal"><div class="mhd" id="mhd"></div><div class="mbd" id="mbd"></div></div></div>
+  <div id="tip"></div>
+
+  <div class="bottom">
+    <!-- rueda de navegación 3D (components/nav-wheel.js): explora sin activar vistas intermedias -->
+    <div class="wheel" id="wheel" role="navigation" aria-label="Vistas de la presentación"></div>
+    <div class="ctrl">
+      <span class="counter" id="counter"></span>
+      <button class="ib" id="prev" data-ic="left" title="Anterior (←)"></button>
+      <button class="ib" id="next" data-ic="right" title="Siguiente (→)"></button>
+      <button class="ib" id="fs" data-ic="full" title="Pantalla completa (F)"></button>
+    </div>
+  </div>
+</div>
+
+<!-- datos centralizados: base.js se genera con «node tools/build-data.js» desde los Excel de la raíz -->
+<script src="data/base.js"></script>
+<script src="data/no-frio.js"></script>
+<script src="data/config.js"></script>
+<script src="data/mapa-geo.js"></script>
+<!-- núcleo -->
+<script src="js/format.js"></script>
+<script src="js/core.js"></script>
+<script src="js/animations.js"></script>
+<script src="data/derivados.js"></script>
+<!-- componentes reutilizables -->
+<script src="components/filters.js"></script>
+<script src="components/tooltip.js"></script>
+<script src="components/modal.js"></script>
+<script src="components/focus.js"></script>
+<script src="components/media.js"></script>
+<script src="components/table.js"></script>
+<script src="components/peru-map.js"></script>
+<script src="components/stack-chart.js"></script>
+<script src="components/mosaic.js"></script>
+<script src="components/race-chart.js"></script>
+<script src="components/nav-wheel.js"></script>
+<!-- vistas en orden de presentación (el orden de carga define la secuencia; los archivos conservan su nombre original) -->
+<script src="views/01-portada.js"></script>
+<!-- RESULTADOS Y PERSPECTIVA -->
+<script src="views/02-resultado.js"></script>
+<script src="views/07-hitos-gestion.js"></script>
+<script src="views/16-por-cerrar.js"></script>
+<script src="views/12-pipeline.js"></script>
+<script src="views/08-casos.js"></script>
+<!-- EVOLUCIÓN DEL NEGOCIO -->
+<script src="views/14-alto-valor.js"></script>
+<script src="views/06-negocio.js"></script>
+<script src="views/15-no-frio.js"></script>
+<script src="views/09-diversificacion.js"></script>
+<!-- GESTIÓN COMERCIAL -->
+<script src="views/03-territorio.js"></script>
+<script src="views/04-metas.js"></script>
+<script src="views/05-cartera.js"></script>
+<script src="views/10-cumplimiento.js"></script>
+<!-- CONSOLIDACIÓN COMERCIAL -->
+<script src="views/11-agenda.js"></script>
+<script src="views/13-cierre.js"></script>
+<!-- navegación y arranque -->
+<script src="js/navigation.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

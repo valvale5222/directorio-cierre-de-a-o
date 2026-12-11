@@ -1,0 +1,210 @@
+/* ============ 10 · AGENDA DE DESARROLLO COMERCIAL 2027 · workshops (interno) y ferias (mercado) ============ */
+.sag{background:radial-gradient(900px 520px at 0% 100%,rgba(139,92,246,.10),transparent 60%),radial-gradient(900px 520px at 100% 0%,rgba(46,196,166,.10),transparent 60%),var(--bg)}
+.sag .body{display:flex;min-height:0}
+#agBack{visibility:hidden}
+
+/* dos bloques · 41/59 en vista general · 70/30 al expandir
+   --av: ancho útil compartido; cada capa usa el ancho de su estado final (sin reacomodo durante la transición) */
+.agw{flex:1;min-height:0;display:flex;gap:22px;container-type:inline-size;--av:calc(100cqw - 22px)}
+.agb{position:relative;flex:.82 1 0;min-width:0;display:grid;grid-template-rows:auto 1fr;border-radius:28px;overflow:hidden;cursor:pointer;
+  transition:flex .75s var(--ease),box-shadow .4s,transform .4s var(--ease)}
+.agb.mk{flex:1.18 1 0}
+.agw.sel .agb.on{flex:7 1 0;cursor:default}
+.agw.sel .agb.cp{flex:3 1 0}
+.agw:not(.sel) .agb:hover{transform:translateY(-4px)}
+.agb.in{background:linear-gradient(160deg,#0B1736,#1B1150 120%);color:#fff;box-shadow:0 30px 60px -36px rgba(27,17,80,.9)}
+.agb.mk{background:#fff;border:1px solid rgba(15,23,42,.07);box-shadow:0 26px 50px -34px rgba(15,23,42,.45)}
+.agb::after{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--c)}
+
+/* capas superpuestas con ancho fijo por estado: el bloque las recorta mientras cambia de tamaño */
+.agly{position:relative;min-height:0;overflow:hidden}
+.agov,.agcp,.agdx{position:absolute;top:0;bottom:0;left:0;min-height:0}
+.agb.in .agov{width:calc(var(--av) * .41)}
+.agb.mk .agov{width:calc(var(--av) * .59)}
+.agcp{width:calc(var(--av) * .3)}
+.agdx{width:calc(var(--av) * .7)}
+/* visibilidad: la capa saliente se oculta al instante; la entrante aparece cuando el bloque ya cambió de tamaño */
+.agov{transition:opacity .2s var(--ease)}
+.agw:not(.sel) .agov{transition:opacity .45s var(--ease) .45s}
+.agb.on .agov,.agb.cp .agov{opacity:0;pointer-events:none}
+.agcp{opacity:0;pointer-events:none;transition:opacity .2s var(--ease)}
+.agb.cp .agcp{opacity:1;pointer-events:auto;transition:opacity .45s var(--ease) .45s}
+.agdx{opacity:0;pointer-events:none}
+.agb.on .agdx{pointer-events:auto}
+.agdx.in{animation:agX .5s var(--ease) .42s forwards}
+.agdx.in.q{animation-duration:.35s;animation-delay:0s}
+.agdx.sw{opacity:0!important;transition:opacity .15s}
+.agb:not(.on) .agdx{animation:none;opacity:0}
+@keyframes agX{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* encabezado del bloque: altura constante en todos los estados (textos en una línea) */
+.agh{display:flex;align-items:center;gap:18px;padding:28px 30px 18px;min-width:0}
+.agi{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c)}
+.agi svg{width:32px;height:32px}
+.agh .label{color:var(--c);white-space:nowrap}
+.agh h3{font:800 34px/1.1 Poppins;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agb.mk .agh h3{color:var(--ink)}
+.agh p{font:500 18px Inter;color:#A9B6D3;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agb.mk .agh p{color:var(--muted)}
+.agh>div{min-width:0;flex:1}
+.agtm{margin-left:auto;display:flex;align-items:center;flex:none;transition:opacity .3s}
+.agtm img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:2px solid #1B1150;margin-left:-12px}
+.agtm span{margin-left:12px;font:700 13px/1.2 Inter;letter-spacing:.08em;text-transform:uppercase;color:#C4B5FD}
+.agw.sel .agtm{opacity:0;pointer-events:none}
+
+/* workshops: escalera vertical (vista inicial sin saturar: código, nombre, propósito y fecha) */
+.agst{position:relative;height:100%;display:flex;flex-direction:column;gap:14px;padding:6px 30px 30px}
+.agst::before{content:"";position:absolute;left:68px;top:30px;bottom:60px;width:2px;background:linear-gradient(var(--c),transparent);opacity:.5}
+.agw1{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:78px 1fr 30px;gap:18px;align-items:center;padding:12px 18px 12px 0;border-radius:20px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);color:#fff;text-align:left;overflow:hidden;transition:background .35s var(--ease),border-color .35s,transform .35s var(--ease)}
+.agw1:hover{background:rgba(167,139,250,.12);border-color:rgba(167,139,250,.5);transform:translateX(6px)}
+/* fotografía del workshop como panel de fondo (mitad derecha, fundida hacia el texto) */
+.agph{position:absolute;top:0;bottom:0;right:0;width:62%;background:center/cover;opacity:.9;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.28) 30%,#000 78%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.28) 30%,#000 78%);transition:transform .8s var(--ease),opacity .35s}
+.agw1:hover .agph{transform:scale(1.04);opacity:1}
+.agw1>.agn,.agw1>.agt,.agw1>.aggo{position:relative;z-index:1}
+.agw1 .agt b,.agw1 .agt small{text-shadow:0 2px 12px rgba(6,10,30,.85)}
+.agw1 .aggo{color:#fff;opacity:.9}
+.agn{justify-self:center;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:800 24px Poppins;color:#fff;background:#1B1150;border:2px solid var(--c);box-shadow:0 0 0 6px rgba(167,139,250,.12);position:relative;z-index:1}
+.agn.sm{width:40px;height:40px;font-size:15px;box-shadow:none;flex:none}
+.agt{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.agc{font:800 13px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
+.agt b{font:700 26px/1.1 Poppins}
+.agt small{font:500 16px/1.35 Inter;color:#A9B6D3}
+.agth{width:130px;height:86px;border-radius:14px;background:center/cover}
+.aggo{color:var(--c);opacity:.7}.aggo svg{width:22px;height:22px}
+.agch{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font:700 14px Inter;background:rgba(167,139,250,.16);color:#DDD6FE;white-space:nowrap;margin-top:2px}
+.agch svg{width:15px;height:15px}
+.agch.pd{background:rgba(245,165,36,.14);color:#FCD58A}
+.agb.mk .agch{background:#E3F8F3;color:var(--teal2)}
+.agb.mk .agch.pd{background:#FFF4E0;color:#B7791F}
+
+/* ferias: ruta horizontal con paradas alternadas
+   tres tarjetas arriba (0·2·4) y dos abajo (1·3), todas del mismo ancho (--cw) y dentro del bloque:
+   las paradas se reparten entre el centro de la primera y el de la última tarjeta */
+.agrt{position:absolute;inset:4px 24px 26px;container-type:size;--cw:calc((100cqw - 44px) / 3)}
+.agpath{position:absolute;left:0;right:0;top:50%;width:100%;height:120px;margin-top:-60px;pointer-events:none}
+.agf{position:absolute;top:50%;width:0;height:0;border:0;background:none;padding:0;
+  left:calc(var(--cw) / 2 + var(--j) * (100cqw - var(--cw)) / var(--n))}
+.agdot{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--c);box-shadow:0 0 0 7px rgba(46,196,166,.15);z-index:2}
+.agfc{position:absolute;left:0;width:var(--cw);height:calc(50cqh - 34px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 0 14px;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:0 20px 40px -28px rgba(15,23,42,.55);overflow:hidden;text-align:center;transition:.35s var(--ease)}
+.agf.up .agfc{bottom:30px}
+.agf.dn .agfc{top:30px}
+.agf::after{content:"";position:absolute;left:-1px;width:2px;height:22px;background:linear-gradient(var(--c),rgba(46,196,166,.2))}
+.agf.up::after{bottom:12px}.agf.dn::after{top:12px;background:linear-gradient(rgba(46,196,166,.2),var(--c))}
+.agf:hover .agfc{border-color:var(--c);box-shadow:0 26px 46px -24px rgba(46,196,166,.6);transform:translateX(-50%) translateY(-4px)}
+/* logo de la feria: ocupa todo el alto libre de la tarjeta, sin deformarse */
+.agfi{position:relative;width:100%;flex:1 1 0;min-height:0;display:grid;place-items:center;background:#fff;border-bottom:1px solid var(--line)}
+.agfi img{position:absolute;left:16px;top:12px;width:calc(100% - 32px);height:calc(100% - 24px);object-fit:contain}
+.agfc b{font:700 21px/1.18 Poppins;color:var(--ink);padding:0 14px;flex:none}
+.agfm{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:0 10px;flex:none}
+.agfm .agch{margin:0}
+.aglg{width:72px;height:72px;border-radius:18px;display:grid;place-items:center;background:#fff;box-shadow:0 10px 20px -14px rgba(15,23,42,.6);font:800 22px Poppins;color:var(--teal2);overflow:hidden;flex:none}
+.aglg img{width:84%;height:84%;object-fit:contain}
+.aglg.ph{border:1.5px dashed #9BDCCD}
+.aglg.sm{width:40px;height:40px;border-radius:11px;font-size:13px;box-shadow:none}
+.aglg.lg{width:120px;height:120px;border-radius:26px;font-size:34px}
+
+/* entrada escalonada de workshops y paradas */
+.slide.active .agw1,.slide.active .agf{animation:agIn .6s var(--ease) both;animation-delay:calc(var(--d) * 110ms + 380ms)}
+@keyframes agIn{from{opacity:0;translate:0 14px}to{opacity:1;translate:none}}
+
+/* lista compacta (bloque replegado al 30 %) */
+.agcp{display:flex;flex-direction:column;gap:10px;padding:4px 26px 26px;overflow:hidden}
+.agcp button{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:#fff;text-align:left;transition:border-color .3s,transform .3s var(--ease);min-width:0}
+.agb.in .agcp button{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:#fff}
+.agcp button:hover{border-color:var(--c);transform:translateX(4px)}
+.agcp button>span:last-child{display:flex;flex-direction:column;min-width:0}
+.agcp b{font:700 20px/1.15 Poppins;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agb.mk .agcp b{color:var(--ink)}
+.agcp small{font:500 15px Inter;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agb.in .agcp small{color:#A9B6D3}
+
+/* ficha expandida (bloque al 70 %): galería + información */
+.agdx{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;padding:4px 28px 28px}
+.agb.in .agdx{grid-template-columns:1.2fr 1fr}
+/* columna izquierda: fotografía protagonista + datos clave debajo */
+.agL{display:flex;flex-direction:column;gap:14px;min-width:0;min-height:0}
+.agg{position:relative;min-height:0;border-radius:22px;overflow:hidden;background:#0B1736}
+.agb.in .agL .agg{flex:1 1 0}
+.agb.in .ags img{object-fit:cover}
+.agb.mk .agL .agg{flex:none;width:100%;aspect-ratio:1200/627}
+.agob{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:8px;padding:18px 22px;border-radius:18px;background:#F2FAF8;border:1px solid #D5EFE8}
+.agob .agsl{color:var(--teal2)}
+.agob p{font:600 21px/1.42 Poppins;color:var(--ink)}
+.ags{position:absolute;inset:0;opacity:0;transition:opacity 1s var(--ease)}
+.ags.on{opacity:1}
+.ags .slot{position:absolute;inset:0;border-radius:0;font-size:20px}
+.agb.in .ags .slot{background:repeating-linear-gradient(-45deg,rgba(255,255,255,.05) 0 12px,rgba(255,255,255,.02) 12px 24px);color:#A9B6D3;border-color:rgba(255,255,255,.15)}
+.agbl{position:absolute;inset:-30px;background:center/cover;filter:blur(24px) brightness(.5)}
+.ags img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.agdots{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:8px;padding:7px 11px;border-radius:999px;background:rgba(6,13,34,.5)}
+.agdots button{width:10px;height:10px;border-radius:50%;border:0;background:rgba(255,255,255,.45);transition:.35s var(--ease)}
+.agdots button.on{width:28px;border-radius:6px;background:#fff}
+.agi2{display:flex;flex-direction:column;gap:16px;min-width:0;min-height:0;overflow:auto;scrollbar-width:thin}
+.agmh{display:flex;align-items:center;gap:18px;flex:none}
+.agmh .aglg.lg{width:104px;height:104px;border-radius:22px;border:1px solid var(--line)}
+.agmh .aglg img{width:90%;height:90%}
+.agmh h3{font-size:36px;line-height:1.1;min-width:0}
+.agk{display:flex;justify-content:space-between;align-items:center;flex:none}
+.agk span{font:800 16px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.agb.in .agk .ib{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#DDD6FE}
+.agi2 h3{font:800 44px/1.05 Poppins;letter-spacing:-.025em}
+.agb.mk .agi2 h3{color:var(--ink)}
+.agi2 h3 em{font-style:normal;color:var(--c)}
+.agi2 dl{display:flex;flex-direction:column;border-top:1px solid var(--line);flex:none}
+.agi2 dl>div{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:13px 2px;border-bottom:1px solid var(--line)}
+.agi2 dt{font:700 14px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.agi2 dd{font:600 20px/1.35 Poppins}
+.agb.mk .agi2 dd{color:var(--ink)}
+.agi2 dd .pendv{font:600 17px Inter!important}
+
+/* workshop expandido · jerarquía: fecha → participantes → expositor → moderadora */
+.agwt{flex:none}
+.agwt p{font:500 20px/1.35 Inter;font-style:italic;color:#C4B5FD;margin-top:6px}
+.agfe{flex:none;display:flex;align-items:center;gap:14px;padding:12px 18px;border-radius:16px;background:rgba(167,139,250,.14);border:1px solid rgba(167,139,250,.35)}
+.agfe>svg{width:28px;height:28px;color:var(--c);flex:none}
+.agfe span,.agsl,.agrl span{display:block;font:700 13px Inter;letter-spacing:.12em;text-transform:uppercase;color:#A9B6D3}
+.agfe b{display:block;font:800 26px/1.15 Poppins;color:#fff;margin-top:2px}
+.agfe.pd{background:rgba(245,165,36,.1);border-color:rgba(245,165,36,.35)}
+.agfe.pd>svg,.agfe.pd b{color:#FCD58A}
+.agpp{flex:none;display:flex;flex-direction:column;gap:8px}
+.agpl{display:flex;flex-wrap:wrap;gap:8px}
+.agpg,.agpn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;font:600 16px Inter;white-space:nowrap}
+.agpg{padding:6px 14px 6px 10px;background:rgba(167,139,250,.22);color:#EDE9FE;font-weight:700}
+.agpg svg{width:17px;height:17px;color:var(--c)}
+.agpn{padding:4px 13px 4px 4px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#E2E8F0}
+.agav{border-radius:50%;object-fit:cover;object-position:50% 18%;flex:none}
+.agav.ph{display:grid;place-items:center;background:rgba(167,139,250,.25);color:#EDE9FE;font:800 11px Inter}
+.agrl .agav.ph{font-size:16px}
+.agrs{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.agrl{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);min-width:0}
+.agrl .agav{box-shadow:0 0 0 3px var(--c)}
+.agrl b{display:block;font:700 20px/1.2 Poppins;color:#fff;margin-top:2px}
+.agsel{display:flex;gap:10px;flex-wrap:wrap;flex:none;margin-top:auto}
+.agsel button{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:14px;border:1.5px solid var(--line);background:#fff;transition:border-color .25s,box-shadow .25s}
+.agb.in .agsel button{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);color:#fff}
+.agsel button small{font:700 14px Inter}
+.agsel button.on,.agsel button:hover{border-color:var(--c);box-shadow:0 8px 18px -12px var(--c)}
+
+/* fortalecimiento interno sin subtítulo ni avatares: el espacio liberado agranda los workshops (vista general)
+   y la ficha de feria (sin «Participación») reparte sus tres datos con más aire */
+.agb.in .agh h3{font-size:38px}
+.agb.in .agst{gap:16px}
+.agb.in .agw1{grid-template-columns:88px 1fr 30px}
+.agb.in .agn:not(.sm){width:72px;height:72px;font-size:27px}
+.agb.in .agt{gap:7px}
+.agb.in .agc{font-size:15px}
+.agb.in .agt b{font-size:31px}
+.agb.in .agt small{font-size:19px}
+.agb.in .agw1 .agch{font-size:16px;padding:5px 13px}
+.agb.in .agw1 .agch svg{width:17px;height:17px}
+.agb.mk .agi2 dl>div{padding:18px 2px}
+.agb.mk .agi2 dt{font-size:15px}
+.agb.mk .agi2 dd{font-size:24px}
+/* sin textos cortados: en el bloque replegado (30 %) el título, el subtítulo y los nombres de la lista pasan a dos líneas */
+.agb.cp .agh h3,.agb.cp .agh p{white-space:normal;overflow:visible;text-overflow:clip}
+.agb.cp .agh h3{line-height:1.08}
+.agcp b,.agcp small{white-space:normal;overflow:visible;text-overflow:clip}
+/* workshops: la fotografía queda a la derecha y el texto sobre fondo limpio (lectura sin interferencias) */
+.agb.in .agph{width:44%;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 35%,#000 70%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 35%,#000 70%)}
+.agb.in .agw1 .agt small{max-width:60%}

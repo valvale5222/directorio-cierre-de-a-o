@@ -1,0 +1,54 @@
+/* ============ 05 · CARTERA ============ */
+.s4{background:radial-gradient(900px 600px at 0% 0%,rgba(46,196,166,.09),transparent 60%),radial-gradient(900px 600px at 100% 100%,rgba(139,92,246,.08),transparent 60%),var(--bg)}
+.s4 .body{display:flex;flex-direction:column;gap:18px}
+.pils{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;flex:none}
+.pil{position:relative;display:grid;grid-template-columns:68px 1fr;gap:20px;align-items:center;padding:18px 26px;border-radius:22px;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 14%,#fff),#fff 70%);border:1px solid color-mix(in srgb,var(--c) 40%,#fff);box-shadow:0 20px 40px -30px rgba(15,23,42,.45);color:var(--ink);text-align:left;overflow:hidden;transition:.35s var(--ease)}
+.pil:hover{transform:translateY(-4px)}
+.pil.on{box-shadow:0 0 0 3px var(--c),0 20px 40px -20px var(--c)}
+.pil .pi{width:68px;height:68px;border-radius:18px;display:grid;place-items:center;background:var(--c);color:#fff}
+.pil .pi svg{width:32px;height:32px}
+.pil .pv{font:800 18px Inter;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 70%,#0F172A)}
+.pil .prw{display:flex;align-items:baseline;gap:14px;margin-top:4px}
+.pil .prw b{font:800 52px/1 Poppins;letter-spacing:-.03em;color:var(--ink)}
+.pil .prw span{font:600 20px Inter;color:var(--ink2)}
+.pil .pm{font:800 30px Poppins;color:var(--ink);margin-top:6px}
+.pil .pm small{font:500 19px Inter;color:var(--muted);margin-left:8px}
+.c4{flex:1;min-height:0;display:grid;grid-template-columns:1fr 470px;gap:20px}
+.tmP{padding:18px 20px 16px;display:flex;flex-direction:column;gap:12px}
+.side4{display:flex;flex-direction:column;gap:12px;min-height:0}
+.evP{padding:16px 20px;display:flex;flex-direction:column;gap:6px;flex:1;min-height:0}
+.evP svg{flex:1;width:100%;min-height:0}
+.acc{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
+.lb{display:flex;flex-direction:column;gap:2px;padding:10px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);text-align:left;transition:.3s var(--ease)}
+.lb:hover{transform:translateY(-2px);border-color:var(--c);box-shadow:0 12px 24px -18px rgba(15,23,42,.5)}
+.lb span{font:700 14px Inter;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 65%,#0F172A)}
+.lb b{font:600 19px/1.2 Poppins}
+.lb.sec{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;border-style:dashed;background:transparent}
+.lb.sec b{font-size:18px;color:var(--ink2)}
+.lb.sec svg{width:20px;height:20px;flex:none;color:#D63A5A}
+.lb.sec>div{display:flex;flex-direction:column;gap:2px}
+.evP{min-height:220px}
+
+/* mosaico en vista clara */
+.s4 .mz-g,.focus .mz-g{background:linear-gradient(150deg,color-mix(in srgb,var(--c) 18%,#fff),color-mix(in srgb,var(--c) 6%,#fff) 80%);border-color:color-mix(in srgb,var(--c) 55%,#fff)}
+.s4 .mz-h,.focus .mz-h{color:var(--ink)}
+.s4 .mz-h span,.focus .mz-h span{color:color-mix(in srgb,var(--c) 60%,#0F172A)}
+.s4 .mz-h small,.focus .mz-h small{color:var(--muted)}
+.s4 .mz-hv em,.focus .mz-hv em,.s4 .mz-solo b,.focus .mz-solo b,.s4 .mz-solo em,.focus .mz-solo em{color:color-mix(in srgb,var(--c) 60%,#0F172A)}
+.s4 .mz-solo,.focus .mz-solo{color:var(--ink)}
+.s4 .mz-c.oth,.focus .mz-c.oth{color:var(--ink);background:repeating-linear-gradient(-45deg,rgba(15,23,42,.04) 0 10px,rgba(15,23,42,.01) 10px 20px),#fff;border:1.5px dashed color-mix(in srgb,var(--c) 70%,#fff)}
+.s4 .mz-c.oth em,.focus .mz-c.oth em{color:var(--muted)}
+
+/* modal de detalle (Top 10): importe solo en la última columna y minicalendario de años ampliado */
+.lensT .mt td{padding:7px 12px}
+.lensT .mt td.big{font:700 23px Poppins}
+.lensT .yrd{gap:6px}
+.lensT .yrd i{width:46px;height:34px;border-radius:10px;font:800 15px Inter}
+.lensT .yrd i.on{box-shadow:0 6px 14px -8px var(--c,var(--teal));background:var(--c,var(--teal))}
+
+/* sin accesos de categoría: el último acceso ocupa todo el ancho */
+.acc .lb:last-child:nth-child(odd){grid-column:1/-1}
+
+/* KPIs simplificados: verbo + número de clientes */
+.pil .prw b{font-size:64px}
+.pil .prw span{font-size:26px}

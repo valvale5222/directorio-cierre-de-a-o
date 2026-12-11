@@ -1,0 +1,89 @@
+/* ============ 04 · DESEMPEÑO COMERCIAL Y PERSPECTIVA DE CIERRE · carrera hacia la meta ============ */
+.smeta{background:radial-gradient(1000px 520px at 0% 0%,rgba(245,165,36,.07),transparent 60%),radial-gradient(900px 520px at 100% 100%,rgba(46,196,166,.08),transparent 60%),var(--bg)}
+.smeta .right .ib{width:46px;height:46px}
+.mtg{display:grid;grid-template-columns:1fr 660px;gap:20px}
+.mtR{padding:20px 22px 14px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.mtR .phd{padding:0 4px}
+.mtRace{flex:1;min-height:0}
+/* aviso único de datos pendientes */
+.mtpd{display:inline-flex;align-items:center;gap:8px;font:600 17px Inter;color:#B7791F;padding:4px 12px;border-radius:999px;background:#FFF6E6}
+.mtpd:empty{display:none}
+.mtpd i{width:7px;height:7px;border-radius:50%;background:#F5A524}
+
+/* panel lateral del ejecutivo */
+.mtD{padding:18px 24px;display:flex;flex-direction:column;gap:11px;overflow:hidden}
+.mdh{display:flex;align-items:center;gap:16px}
+.mdf{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:4px solid #fff;box-shadow:0 0 0 3px var(--c),0 14px 26px -14px rgba(15,23,42,.6);flex:none}
+.mdn{min-width:0;flex:1}
+.mdn .label{color:var(--c)}
+.mdn h3{font:800 32px/1.1 Poppins;letter-spacing:-.02em;color:var(--ink)}
+.mdp{display:flex;align-items:center;gap:7px;margin-top:3px;font:500 18px Inter;color:var(--ink2)}
+.mdp svg{width:17px;height:17px;color:var(--c)}
+.mdp b{font-weight:700;color:var(--ink)}
+/* selector Territorio / Gestión individual */
+.mdsg{flex:none}
+.mdsg button{flex:1;font-size:19px;padding:8px 14px}
+.mdsg button.on{color:color-mix(in srgb,var(--c) 70%,#0F172A)}
+
+/* indicadores y curva: se redibujan al cambiar la selección */
+.mdv{display:flex;flex-direction:column;gap:12px}
+.mdv.in{animation:mdIn .45s var(--ease)}
+@keyframes mdIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.mdk{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.mdk>div{flex:1 1 150px;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:10px 12px;border-radius:14px;background:#F7F9FC;border:1px solid var(--line)}
+.mdk>div.big{flex:1.3 1 200px;background:linear-gradient(130deg,color-mix(in srgb,var(--c) 16%,#fff),#fff);border-color:color-mix(in srgb,var(--c) 32%,#fff)}
+/* rótulo completo: se ajusta en dos líneas antes que cortarse */
+.mdk span{display:block;font:700 14px/1.25 Inter;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.mdk b{display:block;font:700 25px/1.1 Poppins;color:var(--ink);white-space:nowrap}
+.mdk .big b{font:800 34px/1.05 Poppins;letter-spacing:-.03em}
+.mdk .ok b{color:var(--teal2)}
+.mdk .pv{background:repeating-linear-gradient(-45deg,#F7F9FC 0 8px,#EFF3F8 8px 16px)}
+.mdk .pv b{color:#64748B}
+.mdk .cu{border-color:color-mix(in srgb,var(--c) 45%,#fff)}
+.mdk .cu b{color:color-mix(in srgb,var(--c) 75%,#0F172A)}
+.mdc{display:flex;flex-direction:column;gap:4px}
+.mdc .label,.mplh .label{font-size:16px}
+.mtSvg{width:100%;height:auto}
+
+/* proyectos del ejecutivo · filas expandibles (una abierta a la vez) */
+.mpl{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+.mplh{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mplh small{font:600 16px Inter;color:var(--muted)}
+.mprs{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:6px;scrollbar-width:thin}
+.mpr{border-radius:14px;border:1px solid var(--line);background:#fff;transition:border-color .3s,box-shadow .3s;animation:mprIn .5s var(--ease) both;animation-delay:calc(var(--d) * 70ms + 200ms)}
+@keyframes mprIn{from{opacity:0;translate:0 8px}to{opacity:1;translate:none}}
+.mpr.op{border-color:color-mix(in srgb,var(--c) 50%,#fff);box-shadow:0 12px 24px -20px var(--c)}
+.mprh{width:100%;display:grid;grid-template-columns:30px 1fr auto 20px;gap:12px;align-items:center;padding:8px 14px;border:0;background:none;text-align:left}
+.mprh i{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:800 16px Poppins;font-style:normal;color:#fff;background:var(--c)}
+.mprh b{font:600 20px/1.25 Poppins;color:var(--ink)}
+.mprh em{font:800 21px Poppins;font-style:normal;color:var(--ink);white-space:nowrap}
+.chev{color:var(--muted2);transition:transform .35s var(--ease)}
+.chev svg{width:18px;height:18px}
+.mpr.op .chev{transform:rotate(90deg);color:var(--c)}
+.mprb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.mpr.op .mprb{grid-template-rows:1fr}
+.mprb>div{overflow:hidden;padding:0 14px 0 56px}
+.mpr.op .mprb>div{padding-bottom:12px}
+.mprb p{font:500 18px/1.35 Inter;color:var(--ink2)}
+.mprm{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mprm span{font:600 15px Inter;padding:3px 9px;border-radius:999px;background:#F1F5F9;color:var(--ink2)}
+.mprm .st{background:#DDF6EF;color:var(--teal2);font-weight:800}
+.mpe{font:500 18px Inter;color:var(--muted)}
+/* pestañas Pipeline / Ventas */
+.mptb button{font-size:17px;padding:6px 14px}
+.mptb button.on{color:color-mix(in srgb,var(--c) 70%,#0F172A)}
+.mprm .st.pi{background:#E0F2FE;color:#0369A1}
+/* tooltip de la curva: guía y punto del mes bajo el cursor */
+.mhv{cursor:crosshair}
+.mhv line,.mhv circle{opacity:0;transition:opacity .15s}
+.mhv:hover line,.mhv:hover circle{opacity:1}
+/* jerarquía: títulos de panel un punto por encima del resto de rótulos */
+.mtR>.phd .label,.mdn .label{font-size:19px}
+.mplh small{text-align:right;line-height:1.3}
+/* listado con desplazamiento: la fila siguiente se desvanece en el borde inferior en lugar de verse recortada */
+.mprs{-webkit-mask-image:linear-gradient(#000 calc(100% - 34px),transparent);mask-image:linear-gradient(#000 calc(100% - 34px),transparent);padding-bottom:30px}
+/* ventas del territorio vs. ventas individuales del ejecutivo */
+.mprm .st.tr{background:#F1F5F9;color:#475569}
+.mprm .st.vc{background:color-mix(in srgb,var(--c) 18%,#fff);color:color-mix(in srgb,var(--c) 75%,#0F172A)}
+/* nota informativa: cierres comerciales considerados, pendientes de registro (texto simple, sin recuadro) */
+.mtR .mtfn{flex:none;margin:0;padding:8px 4px 0;border-top:1px solid var(--line);font:500 17px/1.4 Inter;color:var(--muted)}

@@ -1,0 +1,9 @@
+# Fuentes originales (no necesarias para la presentación; los datos se generan en data/*.js)
+*.xlsx
+~$*
+*.pdf
+13 y 15/
+PRY 2026/
+Fotos Comercial/
+/*.png
+.claude/

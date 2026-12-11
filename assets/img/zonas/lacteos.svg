@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <!-- Lácteos y derivados (ilustración provisional, reemplazable por fotografía) -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A1460"/><stop offset="1" stop-color="#6D28D9"/></linearGradient>
+    <linearGradient id="mk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE6F5"/></linearGradient>
+    <linearGradient id="ch" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDE68A"/><stop offset="1" stop-color="#F59E0B"/></linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <circle cx="520" cy="60" r="170" fill="#A78BFA" opacity=".16"/>
+  <path d="M-20 335 C140 295 300 365 460 318 S640 305 680 325 V420 H-20Z" fill="#170A3A" opacity=".55"/>
+  <!-- botella de leche -->
+  <g transform="translate(200 70)">
+    <path d="M-30 0 h60 v34 c0 14 34 30 34 62 v168 c0 14 -10 22 -22 22 h-84 c-12 0 -22 -8 -22 -22 v-168 c0 -32 34 -48 34 -62z" fill="url(#mk)"/>
+    <rect x="-34" y="-14" width="68" height="20" rx="6" fill="#38BDF8"/>
+    <rect x="-64" y="128" width="128" height="80" rx="10" fill="#38BDF8" opacity=".9"/>
+    <path d="M-40 168 c14 -18 30 -18 40 0 c10 18 26 18 40 0" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <rect x="-50" y="60" width="12" height="60" rx="6" fill="#fff" opacity=".7"/>
+  </g>
+  <!-- vaso -->
+  <g transform="translate(330 160)">
+    <path d="M-40 0 h80 l-10 160 h-60z" fill="#fff" opacity=".92"/>
+    <path d="M-36 30 h72 l-8 130 h-56z" fill="#F1F5FB"/>
+    <ellipse cx="0" cy="30" rx="36" ry="6" fill="#fff"/>
+  </g>
+  <!-- queso -->
+  <g transform="translate(470 230)">
+    <path d="M-100 70 L100 70 L100 0 L-40 -60 L-100 0Z" fill="url(#ch)"/>
+    <path d="M-100 0 L-40 -60 L100 0Z" fill="#FEF3C7"/>
+    <g fill="#D97706" opacity=".55"><circle cx="-50" cy="34" r="14"/><circle cx="20" cy="24" r="10"/><circle cx="60" cy="48" r="12"/><circle cx="-10" cy="56" r="7"/></g>
+  </g>
+</svg>

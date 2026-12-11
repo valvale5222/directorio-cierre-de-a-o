@@ -1,0 +1,93 @@
+/* ============ MÁS ALLÁ DE LA REFRIGERACIÓN · NEGOCIO NO FRÍO ============ */
+.nfg{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:22px}
+.nfL{padding:20px 26px 14px;display:flex;flex-direction:column;gap:6px}
+.nfL svg{flex:1;width:100%;min-height:0}
+.nflg{display:flex;gap:20px;align-items:center}
+.nflg span{display:inline-flex;align-items:center;gap:8px;font:600 17px Inter;color:var(--ink2)}
+.nflg i{width:16px;height:16px;border-radius:4px}
+.nflg .ln i{height:4px;width:24px;border-radius:2px}
+.nfhz{cursor:pointer}
+
+.nfR{padding:22px 26px 20px;display:flex;flex-direction:column;gap:14px}
+.nfy{font:800 24px Poppins;color:#0369A1;padding:3px 14px;border-radius:999px;background:#E0F2FE}
+.nfbs{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-around;gap:10px}
+.nfb{display:flex;flex-direction:column;gap:12px;padding:14px 16px;border-radius:18px;border:1px solid var(--line);background:#fff;text-align:left;transition:transform .3s var(--ease),border-color .3s,box-shadow .3s;animation:rise .55s var(--ease) both;animation-delay:calc(var(--j) * 80ms)}
+.nfb:hover{transform:translateX(4px);border-color:var(--c);box-shadow:0 16px 30px -24px var(--c)}
+.nfbh{display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+.nfn{display:grid;grid-template-columns:34px 1fr;column-gap:12px;align-items:center;min-width:0}
+.nfn i{grid-row:span 2;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:800 17px Poppins;font-style:normal;color:#fff;background:var(--c)}
+.nfn b{font:700 23px/1.15 Poppins;color:var(--ink)}
+.nfn small{font:600 15px Inter;color:var(--muted)}
+.nfv{display:flex;flex-direction:column;align-items:flex-end;flex:none}
+.nfv b{font:800 28px/1.05 Poppins;letter-spacing:-.02em;color:var(--ink)}
+.nfv em{font:700 17px Inter;font-style:normal;color:color-mix(in srgb,var(--c) 70%,#0F172A)}
+.nft{display:block;height:16px;border-radius:999px;background:#EEF2F7;overflow:hidden}
+.nft s{display:block;height:100%;width:0;min-width:5px;border-radius:999px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 50%,#fff),var(--c));transition:width 1s var(--ease)}
+.nfft{flex:none;display:flex;align-items:baseline;gap:14px;padding:14px 18px;border-radius:16px;background:linear-gradient(120deg,#E0F2FE,#fff 80%);border:1px solid #BAE6FD}
+.nfft span{font:700 16px Inter;letter-spacing:.1em;text-transform:uppercase;color:#0369A1}
+.nfft b{font:800 34px Poppins;letter-spacing:-.02em;color:var(--ink);margin-left:auto}
+.nfft em{font:600 17px Inter;font-style:normal;color:var(--muted)}
+
+/* sustento: conceptos de proyectos sin frío */
+.nfsf{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.nfsf span{display:inline-flex;gap:8px;align-items:baseline;padding:7px 14px;border-radius:999px;background:#ECFBF7;border:1px solid #BFEDE2;font:600 16px Inter;color:var(--ink2)}
+.nfsf b{font:700 16px Inter;color:var(--teal2)}
+.snf .mkv,.mbd .mkv{margin-bottom:12px}
+
+/* evolución del modelo de negocio: Refrigeración → Proyectos EPC → Negocio No Frío (ampliación progresiva) */
+.snf .headrow{position:relative}
+.snf .headrow .right{position:absolute;right:0;top:-8px;padding:0}
+.nfev{display:flex;align-items:center;gap:0;padding:12px 22px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 30px -24px rgba(15,23,42,.45)}
+.nfev span{display:inline-flex;align-items:center;gap:10px;font:700 20px Poppins;color:var(--ink);white-space:nowrap}
+.nfev span i{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 22%,transparent)}
+.nfev span:last-child{color:#0F9C82}
+.nfev b{position:relative;width:54px;height:3px;margin:0 14px;border-radius:2px;background:linear-gradient(90deg,#7DD3FC,#1E9BD7)}
+.nfev b:nth-of-type(2){background:linear-gradient(90deg,#1E9BD7,#2EC4A6)}
+.nfev b::after{content:'';position:absolute;right:-1px;top:-4px;width:9px;height:9px;border-top:3px solid currentColor;border-right:3px solid currentColor;transform:rotate(45deg);color:#1E9BD7}
+.nfev b:nth-of-type(2)::after{color:#2EC4A6}
+.nfev span{opacity:0;animation:rise .5s var(--ease) both}
+.nfev span:nth-of-type(1){animation-delay:.35s}.nfev span:nth-of-type(2){animation-delay:.55s}.nfev span:nth-of-type(3){animation-delay:.75s}
+.nfev b{transform-origin:left;animation:nfGrow .45s var(--ease) both}
+.nfev b:nth-of-type(1){animation-delay:.45s}.nfev b:nth-of-type(2){animation-delay:.65s}
+@keyframes nfGrow{from{transform:scaleX(0)}to{transform:none}}
+
+/* participación No Frío · evolución horizontal sobre la zona libre del gráfico (sin restar superficie) */
+.nfcw{position:relative;flex:1;min-height:0;display:flex}
+.nfcw svg{flex:1;width:100%;min-height:0}
+.nfh{position:absolute;left:12%;top:7%;display:flex;flex-direction:column;gap:6px;padding:16px 22px;border-radius:20px;background:rgba(255,255,255,.92);border:1px solid var(--line);box-shadow:0 18px 40px -30px rgba(15,23,42,.5);backdrop-filter:blur(6px);animation:rise .6s var(--ease) 1.1s both}
+.nfh .label{font-size:15px}
+.nfhr{display:flex;align-items:center;gap:18px}
+.nfhr>div{display:flex;flex-direction:column;line-height:1.02}
+.nfhr .o b{font:800 34px Poppins;letter-spacing:-.02em;color:#94A3B8}
+.nfhr .n b{font:800 64px Poppins;letter-spacing:-.035em;background:linear-gradient(90deg,#1E9BD7,#2EC4A6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nfhr small{font:600 15px Inter;color:var(--muted);margin-top:4px}
+.nfha{width:56px;height:3px;border-radius:2px;background:linear-gradient(90deg,#CBD5E1,#1E9BD7);position:relative}
+.nfha::after{content:'';position:absolute;right:-1px;top:-4px;width:9px;height:9px;border-top:3px solid #1E9BD7;border-right:3px solid #1E9BD7;transform:rotate(45deg)}
+.nfpp{align-self:center;padding:6px 14px;border-radius:999px;background:#DDF6EF;color:#0F9C82;font:800 22px Poppins;white-space:nowrap}
+
+/* composición: OO.CC. y EE.MM. con más presencia y su total conjunto integrado */
+.nfgrp{display:flex;flex-direction:column;gap:10px;padding:10px;border-radius:22px;background:linear-gradient(160deg,#EEF6FD,#F4F7FB);border:1px solid #D6E6F5}
+.nfb.nfbig{padding:16px 18px;gap:14px}
+.nfb.nfbig .nfn b{font-size:26px}
+.nfb.nfbig .nfv b{font-size:34px}
+.nfb.nfbig .nfv em{font-size:19px}
+.nfb.nfbig .nft{height:20px}
+.nfbs>.nfb:not(.nfbig) .nfn b{font-size:21px}
+.nfbs>.nfb:not(.nfbig){padding:12px 16px;gap:10px}
+.nfbs>.nfb:not(.nfbig) .nft{height:12px}
+.nfgt{display:grid;grid-template-columns:1fr auto auto;grid-template-rows:auto auto;align-items:baseline;column-gap:14px;padding:4px 10px 2px}
+.nfgt span{grid-column:1;font:800 15px Inter;letter-spacing:.1em;text-transform:uppercase;color:#13245A}
+.nfgt b{grid-column:2;grid-row:1 / 3;align-self:center;font:800 34px Poppins;letter-spacing:-.02em;color:var(--ink)}
+.nfgt em{grid-column:3;grid-row:1 / 3;align-self:center;font:800 26px Poppins;font-style:normal;color:#1E9BD7}
+.nfgt small{grid-column:1;grid-row:2;font:600 15px Inter;color:var(--muted)}
+.nfft em{white-space:nowrap}
+.nfev{padding:9px 20px}
+.nfev span{font-size:18px}
+.nfbs{justify-content:space-between;gap:12px}
+.nfR{gap:12px}
+.nfh{left:10%}
+.nfft span{white-space:nowrap}
+.nfft em{font-size:16px}
+.nfft{gap:12px!important;padding-left:18px!important;padding-right:18px!important}
+.nfft span{font-size:15px;letter-spacing:.1em}
+.nfft em{font-size:15px}

@@ -1,0 +1,15 @@
+/* ============ 06 · NEGOCIO ============ */
+.s5 .body{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.nb{padding:22px 26px;display:flex;flex-direction:column;gap:12px}
+.nb svg{flex:1;width:100%;min-height:0}
+.nb .ttl{font:700 28px/1.15 Poppins;color:var(--ink)}
+.nb .ttl small{display:block;font:700 16px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--c,var(--teal2));margin-bottom:2px}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.stk{cursor:pointer;transition:opacity .3s,filter .3s}
+.stk:hover{filter:brightness(1.08)}
+
+
+/* tres gráficos por vista: título en una línea y selector debajo (a todo el ancho del panel) */
+.s5 .nb .phd{flex-direction:column;align-items:stretch;gap:12px}
+.s5 .nb .phd .tools{justify-content:space-between}
+.s5 .nb .ttl small{white-space:nowrap}

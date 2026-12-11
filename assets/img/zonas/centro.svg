@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <!-- Zona Centro · frutas diversas y no agro (ilustración provisional, reemplazable por fotografía) -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E1B4B"/><stop offset="1" stop-color="#6D28D9"/></linearGradient>
+    <radialGradient id="mg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FEF08A"/><stop offset=".6" stop-color="#FB923C"/><stop offset="1" stop-color="#DC2626"/></radialGradient>
+    <radialGradient id="ap" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FCA5A5"/><stop offset=".6" stop-color="#E11D48"/><stop offset="1" stop-color="#7F1D1D"/></radialGradient>
+    <radialGradient id="gu" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#D9F99D"/><stop offset=".7" stop-color="#65A30D"/><stop offset="1" stop-color="#365314"/></radialGradient>
+    <linearGradient id="bx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E8F0"/><stop offset="1" stop-color="#94A3B8"/></linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <circle cx="540" cy="70" r="160" fill="#A78BFA" opacity=".14"/>
+  <path d="M-20 330 C120 290 300 360 460 316 S640 304 680 324 V420 H-20Z" fill="#140F38" opacity=".6"/>
+  <!-- cámara / almacén frigorífico (no agro) -->
+  <g transform="translate(400 130)" opacity=".95">
+    <path d="M0 60 L90 10 L180 60 V200 H0Z" fill="url(#bx)"/>
+    <path d="M0 60 L90 10 L180 60" stroke="#F8FAFC" stroke-width="6" fill="none" stroke-linejoin="round"/>
+    <rect x="62" y="110" width="56" height="90" rx="4" fill="#475569"/>
+    <g stroke="#7DD3FC" stroke-width="4" stroke-linecap="round"><path d="M30 90 v30 M15 105 h30 M19 94 l22 22 M41 94 l-22 22"/><path d="M150 90 v30 M135 105 h30 M139 94 l22 22 M161 94 l-22 22"/></g>
+  </g>
+  <!-- frutas diversas -->
+  <g transform="translate(150 250)"><ellipse rx="70" ry="56" fill="url(#mg)" transform="rotate(-20)"/><ellipse cx="-20" cy="-20" rx="14" ry="8" fill="#fff" opacity=".3"/></g>
+  <g transform="translate(270 290)"><circle r="50" fill="url(#ap)"/><path d="M0 -50 v-18" stroke="#78350F" stroke-width="6" stroke-linecap="round"/><path d="M2 -60 c14 -16 36 -16 46 -6 c-14 14 -34 14 -46 6z" fill="#22C55E"/><circle cx="-16" cy="-16" r="8" fill="#fff" opacity=".25"/></g>
+  <g transform="translate(90 330)"><circle r="40" fill="url(#gu)"/><circle cx="-12" cy="-12" r="7" fill="#fff" opacity=".25"/></g>
+  <g transform="translate(250 175)"><circle r="30" fill="url(#gu)"/></g>
+</svg>

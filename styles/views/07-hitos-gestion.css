@@ -1,0 +1,131 @@
+/* ============ 07 · HITOS DE GESTIÓN ============ */
+.s6 .body{display:flex;min-height:0}
+.hleg{display:flex;gap:10px}
+.hst{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;font:700 16px Inter;white-space:nowrap;background:var(--bg,#EEF2F7);color:var(--c,var(--ink2))}
+.hst::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.hst.ok{--bg:#DDF6EF;--c:#0F9C82}.hst.nx{--bg:#E0F2FE;--c:#0369A1}.hst.pr{--bg:#EDE9FE;--c:#7C3AED;border:1.5px dashed #A78BFA}
+
+/* fila de fichas: la seleccionada se expande y las demás se comprimen (transición de flex) */
+.hrow{flex:1;min-height:0;display:flex;gap:16px}
+.hc{position:relative;flex:1 1 0;min-width:0;border-radius:26px;overflow:hidden;background:#fff;border:1px solid rgba(15,23,42,.07);box-shadow:0 24px 50px -32px rgba(15,23,42,.45);cursor:pointer;transition:flex .75s var(--ease),box-shadow .4s,transform .4s var(--ease)}
+.hc::after{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--c)}
+.hc.pr{border:2px dashed #C4B5FD}
+.hc.nx{background:linear-gradient(180deg,#fff,#F3FAFF)}
+.hrow:not(.sel) .hc:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px var(--c)}
+.hrow.sel .hc{flex:.4 1 0}
+.hrow.sel .hc.on{flex:6 1 0;cursor:default}
+
+/* ficha en vista general */
+.hfc{position:absolute;inset:0;display:flex;flex-direction:column;transition:opacity .35s}
+.hph{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:repeating-linear-gradient(-45deg,#F1F5F9 0 12px,#F8FAFC 12px 24px);color:var(--muted);font:600 16px Inter;text-align:center}
+.hph svg{width:34px;height:34px;opacity:.55}
+.hph.img{background:center/cover}
+.hfc .hph{flex:1;min-height:0}
+.hfc .fl{position:absolute;left:16px;top:20px;box-shadow:0 8px 18px -10px rgba(15,23,42,.5)}
+.hcb{flex:none;padding:18px 22px 22px;display:flex;flex-direction:column;gap:4px}
+.hcb small{font:700 15px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hcb b{font:700 25px/1.15 Poppins;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.3em}
+.hcb strong{font:800 40px/1.05 Poppins;letter-spacing:-.03em;color:var(--ink);margin-top:6px;white-space:nowrap}
+.hc.pr .hcb strong{color:#6D28D9}
+.hcb em{font:600 17px Inter;font-style:normal;color:var(--muted)}
+
+/* ficha comprimida: nombre vertical */
+.hcol{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:24px 0;opacity:0;pointer-events:none;transition:opacity .3s}
+.hcol .hst{writing-mode:vertical-rl;transform:rotate(180deg);padding:12px 6px}
+.hcol .hst::before{display:none}
+.hcol b{writing-mode:vertical-rl;transform:rotate(180deg);font:700 21px Poppins;color:var(--ink);white-space:nowrap;max-height:58%;overflow:hidden;text-overflow:ellipsis}
+.hcol strong{font:800 15px Poppins;color:var(--c);white-space:nowrap}
+.hrow.sel .hc:not(.on) .hfc{opacity:0}
+.hrow.sel .hc:not(.on) .hcol{opacity:1;transition-delay:.25s}
+.hc.on .hfc{opacity:0;pointer-events:none}
+
+/* ficha expandida */
+.hx{position:absolute;inset:0;display:grid;grid-template-columns:1.12fr 1fr;gap:24px;padding:24px 24px 20px;opacity:0;pointer-events:none}
+.hc.on .hx{pointer-events:auto}
+.hx.in{animation:hxIn .6s var(--ease) .35s forwards}
+@keyframes hxIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* lectura rápida: la columna de datos gana ancho y los textos crecen manteniendo la jerarquía
+   título (nombre) → cifra principal → valores → rótulos; los bloques se reparten la altura disponible */
+.hx{grid-template-columns:.86fr 1.2fr;gap:28px}
+.hxg{display:grid;grid-template-rows:1fr 120px auto;gap:12px;min-height:0}
+.hxg>.hph{border-radius:20px;font-size:20px}
+.hxg>.hph svg{width:48px;height:48px}
+.hxt{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hxt .hph{border-radius:14px;font-size:15px}
+.hxd{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0;min-height:0;overflow:auto;scrollbar-width:thin}
+.hxh{display:flex;flex-direction:column}
+.hxtop{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.hxmeta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;margin-top:6px}
+.hxmeta small{margin-top:0!important}
+.hxmeta .hrel{margin-top:0}
+.hxh h3{font:800 38px/1.08 Poppins;letter-spacing:-.025em;color:var(--ink);margin-top:6px}
+.hxh small{display:block;font:600 20px Inter;color:var(--muted);margin-top:4px}
+.hxh .back{flex:none}
+.hxh .back svg{width:20px;height:20px}
+.hxl{display:flex;flex-direction:column;gap:8px;overflow:auto;min-height:0;flex:none;max-height:170px}
+.hxi{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:16px;align-items:center;padding:9px 18px;border-radius:16px;border:1.5px solid var(--line);background:#fff;text-align:left;transition:.3s var(--ease)}
+.hxi span{grid-column:1;font:700 15px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.hxi b{grid-column:1;font:600 23px/1.2 Poppins;color:var(--ink)}
+.hxi em{grid-column:2;grid-row:1/3;font:800 28px Poppins;font-style:normal;color:var(--ink);white-space:nowrap}
+.hxi:hover{border-color:var(--c)}
+.hxi.on{border-color:var(--c);background:var(--bg);box-shadow:0 12px 26px -20px var(--c)}
+/* importe y datos clave en una sola fila */
+.hxs{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:28px;padding:16px 22px;border-radius:20px;background:#F7F9FC;border:1px solid var(--line)}
+.hxs strong{display:block;font:800 48px/1 Poppins;letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+.hxk{display:grid;grid-template-columns:repeat(3,minmax(0,auto));justify-content:space-between;gap:8px 22px;padding-left:28px;border-left:2px solid var(--line)}
+.hxk span{display:block;font:700 14px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hxk b{font:700 25px Poppins;color:var(--ink);white-space:nowrap}
+.hxk .pendv{font:600 17px Inter!important;text-transform:none;letter-spacing:0;display:inline;color:#B7791F}
+.hxn{grid-column:1/-1;font:600 18px/1.4 Inter;color:#6D28D9}
+/* esfuerzo comercial y técnico (tres bloques) en la ficha expandida · indicador compacto en la vista general */
+.hxef{--efv:27px;--efp:20px}
+/* venta por registrar (alcance y análisis ocupan altura): misma tabla, más compacta */
+.hxef.cmp{--efv:23px;--efp:18px;padding:10px 18px 10px}
+.hxef.cmp .hxlb{margin-bottom:2px}
+.hxef.cmp .eft{row-gap:2px}
+.hxef.cmp .efh{padding-top:4px;font-size:13px}
+.hxef.cmp .efp .avt{width:30px!important;height:30px!important}
+.hxef.cmp .efpp{gap:4px 14px}
+.hc.pr .hxk b{white-space:normal;display:block;line-height:1.15}
+.hcb .efk{--efk:20px}
+.hcb .efk b{display:block;min-height:0;-webkit-line-clamp:unset;overflow:visible;font:800 var(--efk)/1.2 Poppins}
+.hcb .efk small{font:700 13px Inter;letter-spacing:.08em}
+
+/* bloques: indicadores de áreas operativas, grupo de trabajo y seguimiento transversal */
+.hxm{display:flex;flex-direction:column;gap:12px;flex:none}
+.hxw{padding:12px 18px 14px;border-radius:18px;border:1px solid var(--line);background:#fff}
+.hxlb{display:block;font:700 15px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.hxg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hxg3.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hxp{display:flex;align-items:center;gap:12px;min-width:0}
+.hxp>div{min-width:0}
+.hxp span{display:block;font:700 14px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hxp b{display:block;font:600 21px/1.2 Poppins;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* relación del cliente bajo el nombre (fidelizado / reactivado con antigüedad · nuevo con fecha de primera compra) */
+.hrel{display:flex;align-items:center;gap:12px;margin-top:10px;font:600 19px Inter;color:var(--ink2)}
+.hrel b{font:800 15px Inter;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:#EEF2F7;color:var(--ink2)}
+.hrel.nuevo b{background:#DDF6EF;color:#0F9C82}.hrel.fidelizado b{background:#EDE9FE;color:#6D28D9}.hrel.reactivado b{background:#E0F2FE;color:#0369A1}
+
+/* transición sin deformar el contenido: cada capa conserva el ancho de su estado final
+   (la tarjeta la recorta mientras cambia de tamaño) y la ficha expandida se oculta al instante al contraer */
+.hrow{container-type:inline-size;--avail:calc(100cqw - 16px * (var(--n,5) - 1))}
+.hfc{right:auto;width:calc(var(--avail) / var(--n,5) - 2px)}
+.hx{right:auto;width:calc(var(--avail) * 6 / (6 + .4 * (var(--n,5) - 1)) - 2px)}
+.hc:not(.on) .hx{animation:none;opacity:0}
+.hrow:not(.sel) .hc .hfc{transition-delay:.3s}
+.hxg .hxw .hxp b{white-space:normal;overflow:visible;font-size:20px}
+
+/* venta confirmada por registrar (DATA.ventasPorConfirmar · p. ej. FRUGLOBE): alcance y análisis estratégico por completar */
+.hxa2{display:grid;grid-template-columns:1fr 1.3fr;gap:18px;padding:12px 16px;border-radius:16px;border:1.5px dashed #C4B5FD;background:#FAF8FF}
+.hxa2 p{font:500 18px/1.4 Inter;color:var(--ink2);margin-top:4px}
+.hcb strong .pendv,.hxs strong .pendv,.hxi em .pendv{font:600 19px Inter!important;color:#6D28D9!important;letter-spacing:0}
+
+/* ficha expandida con la composición común (fichaProyecto · components.css): ocupa toda la tarjeta */
+.hx{display:block;padding:20px 26px 24px}
+.hx>.kf{height:100%}
+/* ficha de proyecto (.pd): ocupa toda la tarjeta; con una ficha abierta, el titular se repliega para ganar altura */
+.hx{padding:0}
+.hx>.pd{--d0:.35s;height:100%;border-radius:inherit;box-shadow:none}
+.s6 .headrow h2{transition:max-height .5s var(--ease),opacity .35s,margin .5s var(--ease);max-height:140px}
+.s6.hxsel .headrow h2{max-height:0;opacity:0;margin-top:0;overflow:hidden}

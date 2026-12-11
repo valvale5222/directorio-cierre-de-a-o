@@ -1,0 +1,74 @@
+/* ============ 11 · PIPELINE ============ */
+.s10 .body{display:grid;grid-template-columns:1fr 540px;gap:24px}
+.bubp{padding:18px 24px 14px;display:flex;flex-direction:column;gap:10px}
+.bubp svg{flex:1;width:100%;min-height:0}
+.flt{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.flt .fl{font:700 13px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.bub{cursor:pointer}
+.bubp.hov .bub{opacity:.22}.bubp.hov .bub.hl{opacity:1}
+.pk{display:grid;grid-template-columns:1fr 1fr 1.3fr;border-top:1px solid var(--line);padding-top:12px}
+.pk>div{padding:0 18px}
+.pk>div+div{border-left:1px solid var(--line)}
+.pk span{display:block;font:700 16px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pk b{font:800 44px/1.15 Poppins;letter-spacing:-.02em}
+.pk em{display:block;font:600 19px Inter;font-style:normal;color:var(--muted)}
+.flt{flex-wrap:nowrap}
+.flt .seg.sm button{font-size:16px;padding:6px 7px}
+.flt{gap:6px}
+.cov{position:relative;height:14px;border-radius:7px;background:#EEF2F7;margin-top:8px;overflow:visible}
+.cov s{position:absolute;left:0;top:0;bottom:0;border-radius:7px;transition:width 1.2s var(--ease)}
+.cov i{position:absolute;top:-6px;bottom:-6px;width:3px;background:#F5A524;border-radius:2px}
+.rcol{display:flex;flex-direction:column;gap:16px;min-height:0}
+.plist{padding:16px 18px;display:flex;flex-direction:column;gap:2px;flex:1;min-height:0}
+#plist .pr{display:grid;grid-template-columns:minmax(0,1fr) auto 80px 70px;grid-template-areas:"n n n n" "s am mo pp";column-gap:12px;row-gap:4px;align-items:center;padding:8px 10px;border-radius:12px;cursor:pointer;transition:.25s var(--ease)}
+#plist .pr:hover,#plist .pr.hl{background:#F4F7FB}
+#plist .pr b{grid-area:n;font:600 21px/1.2 Poppins;display:block;color:var(--ink);overflow-wrap:anywhere}
+#plist .pr span{grid-area:s;font:500 17px/1.3 Inter;color:var(--muted);display:block;overflow-wrap:anywhere}
+#plist .pr .am{grid-area:am;font:700 23px Poppins;text-align:right;white-space:nowrap}
+#plist .pr .mo{grid-area:mo;font:600 19px Inter;color:var(--ink2);text-align:center}
+#plist .pr .pp{grid-area:pp;font:700 18px Inter;text-align:center;border-radius:8px;padding:4px 0;color:#fff}
+/* subtítulo del encabezado: alcance según filtros (texto simple) */
+.s10 .hsub{font:500 22px/1.4 Inter;color:var(--muted);margin-top:8px;max-width:1728px}
+/* principales oportunidades: título, subtítulo y contador */
+.plist .plh{display:flex;flex-direction:column;gap:3px;padding:0 10px 10px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.plist .plh b{font:600 21px Inter;color:var(--ink2)}
+.plist .plh em{font:500 18px Inter;font-style:normal;color:var(--muted)}
+.empty{display:grid;place-items:center;text-align:center;flex:1;color:var(--muted);font:500 20px/1.5 Inter}
+
+/* modal · campos de la oportunidad */
+.okv{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-bottom:14px}
+.okv>div{padding:14px 6px;border-bottom:1px solid var(--line)}
+.okv>div:nth-child(even){padding-left:18px;border-left:1px solid var(--line)}
+.okv span{display:block;font:700 17px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.okv b{display:flex;align-items:center;gap:8px;font:600 23px/1.3 Poppins;color:var(--ink)}
+.okv b i{width:10px;height:10px;border-radius:50%;flex:none}
+.okv .ocm{display:flex;align-items:center;gap:12px}
+
+/* probabilidad · selección múltiple (sin píldora deslizante: cada tramo activo se marca por sí mismo) */
+.seg.multi{gap:0}
+.flt .seg.multi button{padding:6px 6px}
+.seg.multi button.on{background:#fff;box-shadow:0 4px 12px -4px rgba(15,23,42,.3)}
+.seg.multi button:not(.on):hover{color:var(--ink)}
+/* detalle de la oportunidad (+2 pt): indicadores, nota y encabezado del modal del slide 14 */
+.mbd:has(.okv) .mkv .label{font-size:17px}
+.mbd:has(.okv) .mkv b{font-size:34px}
+.mbd:has(.okv) .note2{font-size:20px}
+#modal:has(.okv) #mhd{font-size:1.1em}
+.eyebrow .eyt{margin-left:-4px}
+/* lista sin pastilla de probabilidad */
+#plist .pr{grid-template-columns:minmax(0,1fr) auto 80px;grid-template-areas:"n n n" "s am mo"}
+/* principales oportunidades como tabla: cliente · proyecto | importe | cierre | probabilidad */
+.pth,#plist .pr{display:grid;grid-template-columns:minmax(0,1fr) 116px 74px 64px;column-gap:12px}
+.pth{padding:10px 10px 8px;border-bottom:2px solid var(--line)}
+.pth span{font:700 14px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pth span:nth-child(2){text-align:right}
+.pth span:nth-child(3),.pth span:nth-child(4){text-align:center}
+#plist .pr{grid-template-areas:"n am mo pp" "s am mo pp";row-gap:2px;padding:11px 10px;border-radius:0;border-bottom:1px solid var(--line)}
+#plist .pr:nth-child(even){background:#FAFBFD}
+#plist .pr b{font-size:19px}
+#plist .pr span{font-size:16px}
+#plist .pr .am{font-size:21px}
+#plist .pr .mo{font-size:17px}
+#plist .pr .pp{font-size:16px;padding:4px 0}
+.s10 .body{grid-template-columns:1fr 620px}
+.pth,#plist .pr{grid-template-columns:minmax(0,1fr) 108px 64px 58px;column-gap:10px}

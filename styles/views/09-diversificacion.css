@@ -1,0 +1,212 @@
+/* ============ 09 · DIVERSIFICACIÓN DE LA OFERTA COMERCIAL ============ */
+.sDv .body{display:flex;min-height:0}
+.sDv .h em{font-style:normal;color:var(--teal2)}
+.sDv .note2{margin-top:6px}
+
+/* etiquetas */
+.dvst{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font:700 18px Inter;white-space:nowrap}
+.dvst::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.dvst.az{background:#E0F2FE;color:#0369A1}
+.dvst.tl{background:#DDF6EF;color:#0F9C82}
+
+/* fila de fichas: general 1252 | 460 · abierta 1622 | 90 */
+.dvrow{flex:1;min-height:0;display:flex;gap:16px}
+.dvc{position:relative;flex:none;min-width:0;border-radius:26px;overflow:hidden;background:#fff;border:1px solid rgba(15,23,42,.07);box-shadow:0 24px 50px -32px rgba(15,23,42,.45);cursor:pointer;transition:width .75s var(--ease),box-shadow .4s,transform .4s var(--ease)}
+.dvc::after{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--c);z-index:3}
+.dvc.c1{--c:#1E9BD7;width:1252px}
+.dvc.c2{--c:#0F9C82;width:460px}
+.dvrow.o1 .c1,.dvrow.o2 .c2{width:1622px;cursor:default}
+.dvrow.o1 .c2,.dvrow.o2 .c1{width:90px}
+.dvrow:not(.o1):not(.o2) .c2:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px var(--c)}
+
+/* capas con ancho fijo de su estado final (la ficha las recorta sin deformarlas) */
+.dvg{position:absolute;top:0;bottom:0;left:0;transition:opacity .35s}
+.c1 .dvg{width:1252px;padding:26px 28px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.c2 .dvg{width:460px;display:flex;flex-direction:column}
+.dvrow:not(.o1):not(.o2) .dvg{transition-delay:.3s}
+.dvrow.o1 .dvg,.dvrow.o2 .dvg{opacity:0;pointer-events:none}
+.dvcol{position:absolute;top:0;bottom:0;left:0;width:90px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:24px 0;opacity:0;pointer-events:none;transition:opacity .3s}
+.dvcol .dvst{writing-mode:vertical-rl;transform:rotate(180deg);padding:14px 7px;font-size:18px}
+.dvcol .dvst::before{display:none}
+.dvcol strong{font:800 18px Poppins;color:var(--c);white-space:nowrap}
+.dvrow.o1 .c2 .dvcol,.dvrow.o2 .c1 .dvcol{opacity:1;pointer-events:auto;transition-delay:.25s}
+.dvx{position:absolute;top:0;bottom:0;left:0;width:1622px;display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;padding:28px 28px 22px;opacity:0;pointer-events:none}
+.dvc.on .dvx{pointer-events:auto}
+.dvx.in{animation:dvIn .6s var(--ease) .35s forwards}
+.dvc:not(.on) .dvx{animation:none;opacity:0}
+@keyframes dvIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ---------- ficha 01 · vista general ---------- */
+.dvtop{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex:none}
+.dvkp{display:flex;align-items:baseline;gap:22px;margin-top:10px;white-space:nowrap}
+.dvkp strong{font:800 64px/1 Poppins;letter-spacing:-.03em;color:var(--ink)}
+.dvkp span{font:600 21px Inter;color:var(--muted)}
+.dvkp span b{font:800 34px Poppins;color:var(--ink);margin-right:4px}
+.dvkp span.tl b{color:var(--teal2)}
+.dvcomp{width:330px;flex:none}
+.dvstk{display:flex;height:16px;border-radius:999px;overflow:hidden;gap:2px;background:#EEF2F7}
+.dvstk i{display:block;min-width:4px}
+.dvleg{display:flex;flex-direction:column;gap:4px;margin-top:10px}
+.dvleg div{display:grid;grid-template-columns:14px 1fr auto;align-items:center;gap:10px}
+.dvleg i{width:14px;height:14px;border-radius:4px}
+.dvleg span{font:600 18px Inter;color:var(--ink2)}
+.dvleg b{font:700 19px Poppins;color:var(--ink)}
+
+/* embudo servicio → obra */
+.dvf{position:relative;height:580px;flex:none}
+.dvfl{position:absolute;left:0;top:18px;font-size:18px}
+.dvr{position:absolute;left:0;width:420px;height:80px;display:grid;grid-template-columns:214px 1fr 92px;align-items:center;gap:10px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer}
+.dvr b{font:600 21px Inter;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dvr em{font:700 22px Poppins;font-style:normal;color:var(--ink2);text-align:right;white-space:nowrap}
+.dvbar{height:14px;border-radius:999px;background:#EEF2F7;overflow:hidden}
+.dvbar i{display:block;height:100%;width:0;border-radius:999px;background:#B8C4D3}
+.dvf.go .dvbar i{width:var(--w);transition:width .9s var(--ease) calc(var(--k) * 80ms + .25s)}
+.dvr.hl b{font:700 21px Poppins;color:var(--ink)}
+.dvr.hl em{color:var(--ink)}
+.dvr.hl .dvbar i{background:linear-gradient(90deg,var(--teal),#1E9BD7)}
+.dvr:hover b{color:#0369A1}
+
+.dvnode{position:absolute;width:16px;height:16px;margin-top:-8px;margin-left:-1px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(46,196,166,.2);z-index:2}
+.dvnode::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--teal);animation:dvPulse 1.8s ease-out infinite}
+@keyframes dvPulse{from{transform:scale(1);opacity:.9}to{transform:scale(2.8);opacity:0}}
+
+.dvrib{position:absolute;top:0;height:580px;width:0;overflow:hidden}
+.dvf.go .dvrib{animation:dvRib 1.4s var(--ease) .3s forwards}
+@keyframes dvRib{from{width:0}to{width:254px}}
+.dvrib svg{display:block}
+.dvra{opacity:.92}
+.dvrl{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:6 10;opacity:.85;animation:dvDash 1.6s linear infinite}
+@keyframes dvDash{to{stroke-dashoffset:-32}}
+.dvbdg{position:absolute;transform:translate(-50%,-50%);padding:6px 16px;border-radius:999px;background:#fff;color:#13245A;font:800 24px Poppins;box-shadow:0 10px 22px -12px rgba(15,23,42,.6);opacity:0;white-space:nowrap;z-index:2}
+.dvf.go .dvbdg{animation:dvFade .5s var(--ease) 1.3s forwards}
+@keyframes dvFade{to{opacity:1}}
+
+.dvo{position:absolute;top:0;bottom:0;right:0}
+.dvoh{position:absolute;right:0;top:0;height:66px;display:flex;align-items:baseline;gap:14px;white-space:nowrap}
+.dvoh strong{font:800 54px/1.1 Poppins;letter-spacing:-.03em;background:linear-gradient(90deg,#2EC4A6,#1E9BD7 50%,#13245A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dvoh span{font:600 22px Inter;color:var(--muted)}
+.dvop{position:absolute;left:0;right:0;border:0;border-radius:0 18px 18px 0;background:center/cover #13245A;overflow:hidden;cursor:pointer;text-align:left;transition:transform .35s var(--ease),box-shadow .35s}
+.dvop::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,23,54,.94) 0%,rgba(11,23,54,.82) 50%,rgba(11,23,54,.25) 100%)}
+.dvop:hover{transform:translateX(4px);box-shadow:0 18px 36px -22px rgba(15,23,42,.7)}
+.dvop>div{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:0 30px;color:#fff}
+.dvop b{font:700 29px/1.15 Poppins}
+.dvop small{font:500 19px/1.3 Inter;color:#DCE6F5}
+.dvop strong{font:800 42px/1.1 Poppins;letter-spacing:-.02em;margin-top:6px;white-space:nowrap}
+.dvop em{font:600 19px Inter;font-style:normal;color:#7EE3CF}
+
+/* ---------- ficha 02 · vista general ---------- */
+.dvph{position:relative;background:center/cover no-repeat #EEF2F7}
+.dvph.ct{background-size:contain;background-color:#F7F9FC}
+.dvg2{flex:1;min-height:0}
+.c2 .fl{position:absolute;left:16px;top:22px;box-shadow:0 8px 18px -10px rgba(15,23,42,.5)}
+.dvcb{flex:none;padding:18px 24px 24px;display:flex;flex-direction:column;gap:4px}
+.dvcb small{font:700 17px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.dvcb b{font:700 31px/1.15 Poppins;color:var(--ink)}
+.dvcb strong{font:800 52px/1.05 Poppins;letter-spacing:-.03em;color:var(--ink);margin-top:6px;white-space:nowrap}
+.dvcb em{font:600 20px/1.35 Inter;font-style:normal;color:var(--muted)}
+
+/* ---------- fichas expandidas ---------- */
+.dvxg{display:grid;grid-template-rows:1fr 120px;gap:12px;min-height:0}
+.dvxg.one{grid-template-rows:1fr}
+.dvmain{border-radius:20px;min-height:0}
+.dvth{display:flex;gap:12px;min-width:0}
+.dvth .dvph{flex:1 1 0;background-color:#fff;border-color:var(--line);min-width:0;border-radius:14px;cursor:pointer;border:2px solid transparent;opacity:.75;transition:.25s}
+.dvth .dvph:hover{opacity:1}
+.dvth .dvph.on{border-color:var(--c);opacity:1}
+.dvxd{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-width:0;min-height:0;overflow:auto;scrollbar-width:thin}
+.dvxtop{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.dvxh .back{flex:none}
+.dvxh h3{font:800 44px/1.08 Poppins;letter-spacing:-.025em;color:var(--ink);margin-top:8px}
+.dvxh small{display:block;font:600 22px Inter;color:var(--muted);margin-top:4px}
+
+.dvsel{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:10px}
+.dvsel button{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 18px;border-radius:14px;border:1.5px solid var(--line);background:#fff;text-align:left;cursor:pointer;transition:.25s var(--ease)}
+.dvsel b{font:600 21px/1.15 Poppins;color:var(--ink)}
+.dvsel em{font:800 22px Poppins;font-style:normal;color:var(--ink2);white-space:nowrap}
+.dvsel button:hover{border-color:#1E9BD7}
+.dvsel button.on{border-color:#1E9BD7;background:#E0F2FE;box-shadow:0 12px 26px -20px #1E9BD7}
+
+.dvxs{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:28px;padding:16px 22px;border-radius:20px;background:#F7F9FC;border:1px solid var(--line)}
+.dvxs strong{font:800 54px/1 Poppins;letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+.dvxk{display:flex;flex-wrap:wrap;gap:8px 34px;padding-left:28px;border-left:2px solid var(--line)}
+.dvxk span{display:block;font:700 16px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.dvxk b{font:700 29px Poppins;color:var(--ink);white-space:nowrap}
+.dvxp{font:500 23px/1.45 Inter;color:var(--ink2)}
+
+.dvob{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding:16px 22px;border-radius:20px;background:linear-gradient(90deg,var(--navy2),var(--navy3));color:#fff}
+.dvob span{display:block;font:700 16px Inter;letter-spacing:.1em;text-transform:uppercase;color:#7EE3CF}
+.dvob strong{font:800 44px/1.05 Poppins;letter-spacing:-.02em;white-space:nowrap}
+.dvob p{font:500 21px/1.4 Inter;color:#D5E0F0}
+.dvob em{font:800 30px Poppins;font-style:normal;padding:6px 14px;border-radius:999px;background:#fff;color:#13245A;white-space:nowrap}
+.dvnob{padding:20px 22px;border-radius:20px;border:2px dashed #CBD5E1;font:600 22px Inter;color:var(--muted);text-align:center}
+
+.dvsp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dvsp div{padding:12px 18px;border-radius:16px;border:1px solid var(--line);background:#fff}
+.dvsp span{display:block;font:700 16px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.dvsp b{font:600 24px/1.25 Poppins;color:var(--ink)}
+
+/* ---------- encabezado ---------- */
+.sDv .h .dvgp{color:#0F9C82}
+
+/* ---------- relación económica: 2 servicios → obras derivadas (encabezado de las conexiones) ---------- */
+.dvoh{display:flex;align-items:flex-end;gap:16px;height:auto;top:-6px;opacity:0}
+.dvoh small{display:block;font:700 15px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.dvoh0 b{display:block;font:800 40px/1.1 Poppins;letter-spacing:-.02em;color:#0F9C82}
+.dvoh1 strong{display:block;font:800 58px/1 Poppins}
+.dvoh1 small{text-align:left}
+.dvoha{align-self:center;position:relative;width:46px;height:3px;margin-top:22px;border-radius:2px;background:linear-gradient(90deg,#2EC4A6,#1E9BD7)}
+.dvoha::after{content:'';position:absolute;right:-1px;top:-4px;width:9px;height:9px;border-top:3px solid #1E9BD7;border-right:3px solid #1E9BD7;transform:rotate(45deg)}
+
+/* ---------- obras derivadas: fotografía protagonista con sombreado azul ---------- */
+.dvop::before{background:linear-gradient(90deg,rgba(11,23,54,.9) 0%,rgba(19,36,90,.66) 38%,rgba(19,36,90,.18) 72%,rgba(19,36,90,0) 100%)}
+.dvop>div{gap:4px;padding:0 34px}
+.dvop b{font-size:31px}
+.dvop strong{font-size:50px;margin-top:8px}
+.dvop em{font-size:20px}
+
+/* ---------- secuencia: indicadores → barras → conexiones → multiplicadores → obras → total derivado ---------- */
+.dvkp>*{opacity:0}
+.dvg:has(.dvf.go) .dvkp>*{animation:dvIn .5s var(--ease) both}
+.dvg:has(.dvf.go) .dvkp>:nth-child(2){animation-delay:.08s}
+.dvg:has(.dvf.go) .dvkp>:nth-child(3){animation-delay:.16s}
+.dvg:has(.dvf.go) .dvkp>:nth-child(4){animation-delay:.24s}
+.dvf.go .dvrib{animation:dvRib 1.2s var(--ease) .85s both}
+.dvf.go .dvbdg{animation:dvFade .5s var(--ease) 1.6s forwards}
+.dvop{opacity:0}
+.dvf.go .dvop{animation:dvOp .6s var(--ease) both}
+.dvf.go .dvop:nth-of-type(1){animation-delay:1.85s}
+.dvf.go .dvop:nth-of-type(2){animation-delay:2s}
+@keyframes dvOp{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.dvf.go .dvoh{animation:dvIn .6s var(--ease) 2.3s both}
+.dvop::before{background:linear-gradient(90deg,rgba(11,23,54,.92) 0%,rgba(19,36,90,.78) 42%,rgba(19,36,90,.28) 78%,rgba(19,36,90,.05) 100%)}
+.dvop small{color:#E2EAF7}
+/* ---------- composición: embudo a toda la altura, fotografías de obra protagonistas ---------- */
+.dvsub{font:500 24px/1.3 Inter;color:var(--muted);margin-top:8px}
+.c1 .dvg{justify-content:flex-start;gap:8px;padding:24px 28px 18px}
+.dvf{height:640px}
+.dvrib{height:640px}
+@keyframes dvRib{from{width:0}to{width:200px}}
+.dvr{height:92px;grid-template-columns:200px 1fr 100px}
+.dvr b{font-size:22px}
+.dvr.hl b{font-size:23px}
+.dvr em{font-size:23px}
+.dvop b{font-size:34px}
+.dvop small{font-size:20px}
+.dvop strong{font-size:64px;margin-top:10px}
+.dvop em{font-size:21px}
+.dvr{grid-template-columns:226px 1fr 96px}
+.dvr b,.dvr.hl b{font-size:22px;overflow:visible;text-overflow:clip}
+/* ---------- fichas expandidas: fotografía más amplia y obra derivada protagonista ---------- */
+.dvx{grid-template-columns:1.05fr 1fr;gap:32px}
+.dvxg{grid-template-rows:1fr 132px}
+.dvxd{justify-content:flex-start;gap:24px}
+.dvxd>:last-child{margin-top:auto}
+.dvxs{padding:20px 26px}
+.dvxs strong{font-size:62px}
+.dvob{padding:24px 28px;gap:28px}
+.dvob strong{font-size:62px}
+.dvob p{font-size:22px}
+.dvob em{font-size:34px;padding:8px 18px}
+.dvsel{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dvsel button{padding:11px 18px}
+.dvsel b{white-space:nowrap}

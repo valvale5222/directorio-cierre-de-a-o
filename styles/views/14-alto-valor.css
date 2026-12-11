@@ -1,0 +1,67 @@
+/* ============ 05 · EL PESO DE NUESTRAS CUENTAS DE ALTO VALOR ============ */
+.sav .body{display:flex;flex-direction:column;gap:18px;margin-top:16px}
+.sav .h{font-size:60px}
+.sav .h .avg{color:#0F9C82}
+.sav .h .avbl2{color:#1E5FBF}
+
+/* ---------- bloque superior: dos barras conectadas + relación ---------- */
+.avTop{flex:none;display:grid;grid-template-columns:1fr 240px;align-items:center;gap:40px;padding:24px 34px}
+.avbars{position:relative;display:flex;flex-direction:column}
+.avrow{display:grid;grid-template-columns:170px minmax(0,1fr) 250px;align-items:center;gap:26px}
+.avlb{font:800 17px Inter;letter-spacing:.2em;text-transform:uppercase;color:#64748B}
+.avtr{position:relative;height:66px;border-radius:18px;background:#E9EEF5;overflow:hidden}
+.avfl{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:18px;display:flex;align-items:center;justify-content:flex-end;padding:0 22px;transition:width 1s cubic-bezier(.22,1,.36,1)}
+.avrow.c .avfl{background:linear-gradient(90deg,#0B8F76,#2EC4A6)}
+.avrow.v .avfl{background:linear-gradient(90deg,#0B1736,#1E3F8F)}
+.avfl b{font:800 38px Poppins;letter-spacing:-.02em;color:#fff;white-space:nowrap;opacity:0;transition:opacity .5s}
+.avtr em{position:absolute;right:22px;top:50%;transform:translateY(-50%);font:600 21px Inter;font-style:normal;color:#64748B;white-space:nowrap;opacity:0;transition:opacity .5s}
+.avvl{display:flex;flex-direction:column;line-height:1.15;opacity:0;transform:translateX(-10px);transition:.5s var(--ease)}
+.avvl b{font:800 32px Poppins;color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
+.avvl span{font:600 20px Inter;color:#64748B}
+/* conexión: parte del ancho real del tramo de clientes y se expande al de su venta */
+.avcx{height:48px;margin:0 276px 0 196px}
+.avcx svg{display:block;width:100%;height:100%;clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.22,1,.36,1)}
+/* relación clientes / venta: dato de apoyo */
+.avrel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:22px 18px;border-radius:22px;background:linear-gradient(160deg,#E8F8F3,#EAF1FB);opacity:0;transform:scale(.94);transition:.55s var(--ease)}
+.avrel span{font:800 15px Inter;letter-spacing:.2em;text-transform:uppercase;color:#64748B}
+.avrel b{font:800 58px/1.05 Poppins;letter-spacing:-.03em;color:#CBD5E1;white-space:nowrap}
+.avrel b i{font-style:normal;color:#0F9C82}
+.avrel b em{font-style:normal;color:#0B1736}
+.avrel small{font:600 17px Inter;color:#64748B}
+/* secuencia */
+.avTop.s1 .avrow.c .avfl{width:var(--w)}
+.avTop.s2 .avcx svg{clip-path:inset(0 0 0 0)}
+.avTop.s3 .avrow.v .avfl{width:var(--w)}
+.avTop.s4 .avfl b,.avTop.s4 .avtr em{opacity:1}
+.avTop.s4 .avvl{opacity:1;transform:none}
+.avTop.s5 .avrel{opacity:1;transform:none}
+
+/* ---------- ranking ---------- */
+.avRk{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px}
+.avrh{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.avrh h3{font:800 32px Poppins;letter-spacing:-.02em;color:var(--ink)}
+.avlg{display:flex;gap:28px}
+.avlg span{display:flex;align-items:center;gap:9px;font:600 19px Inter;color:#475569;white-space:nowrap}
+.avlg i{width:14px;height:14px;border-radius:4px;background:var(--c)}
+.avls{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:10px 32px}
+.avcol{display:grid;grid-auto-rows:1fr;min-width:0}
+.avr{display:grid;grid-template-columns:36px minmax(0,1fr) 150px 124px 74px;align-items:center;gap:16px;padding:0 8px;min-height:52px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;border-radius:10px;transition:background .25s;opacity:0;transform:translateY(10px)}
+.avcol .avr:last-child{border-bottom:0}
+.avr:hover{background:#F4F7FB}
+.avps{font:700 18px Inter;color:#94A3B8}
+.avr b{font:600 21px/1.2 Inter;color:var(--ink);overflow-wrap:anywhere}
+.avbr{position:relative;height:14px;border-radius:999px;background:#EEF2F7;overflow:hidden}
+.avbr s{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;background:var(--c);transition:width .9s cubic-bezier(.22,1,.36,1)}
+.avr strong{font:800 23px Poppins;color:var(--ink);text-align:right;white-space:nowrap}
+.avr em{font:700 20px Inter;font-style:normal;color:var(--c);text-align:right;white-space:nowrap}
+.avRk.go .avr{opacity:1;transform:none;transition:opacity .45s ease calc(var(--j) * 55ms),transform .45s var(--ease) calc(var(--j) * 55ms),background .25s}
+.avRk.go .avbr s{width:var(--w);transition-delay:calc(var(--j) * 55ms + .15s)}
+
+/* detalle del cliente (modal) */
+.avmh{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:16px}
+.avme{display:flex;align-items:center;gap:16px}
+.avme b{display:block;font:700 26px Poppins;color:var(--ink)}
+.avme em{font:600 17px Inter;font-style:normal;color:var(--muted)}
+.avmo{display:flex;gap:10px;flex-wrap:wrap}
+.avmo span{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;background:#F4F7FA;font:600 17px Inter;color:var(--ink2)}
+.avmo span b{font:700 17px Poppins;color:var(--ink)}

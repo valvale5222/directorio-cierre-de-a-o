@@ -1,0 +1,108 @@
+/* ============ PROYECTOS POR CERRAR · cierre proyectado diciembre 2026 ============ */
+.pcsub{font:500 24px/1.3 Inter;color:var(--muted);margin-top:8px}
+.pcb{display:flex;flex-direction:column;gap:18px;margin-top:20px}
+/* indicadores + datos comunes */
+.pck{flex:none;display:grid;grid-template-columns:1.35fr 1fr 1fr 1.2fr auto;align-items:center;background:#fff;border-radius:24px;border:1px solid rgba(15,23,42,.06);box-shadow:0 24px 50px -30px rgba(15,23,42,.35);padding:18px 32px}
+.pckk{display:flex;flex-direction:column;gap:4px;padding:0 28px;border-left:1px solid var(--line)}
+.pckk:first-child{padding-left:0;border-left:0}
+.pckk b{font:800 54px/1 Poppins;letter-spacing:-.03em;color:var(--ink)}
+.pckk.v b{background:linear-gradient(100deg,#0F172A,#13245A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pckk.p b{color:var(--teal2)}
+.pccm{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:330px;padding-left:24px;border-left:1px solid var(--line)}
+.pccm span{font:600 17px Inter;color:var(--ink2);background:#F1F5F9;border:1px solid var(--line);border-radius:999px;padding:6px 14px;white-space:nowrap}
+/* distribución territorial */
+.pcd{flex:none;background:#fff;border-radius:24px;border:1px solid rgba(15,23,42,.06);box-shadow:0 24px 50px -30px rgba(15,23,42,.35);padding:16px 32px 18px}
+.pcdh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.pcdh b{font:700 20px Poppins;color:var(--ink2)}
+.pcbar{display:flex;height:22px;border-radius:999px;overflow:hidden;background:#EEF2F7;gap:3px}
+.pcbar i{width:0;background:var(--c);transition:width 1.1s var(--ease) var(--d)}
+.spc.go .pcbar i{width:var(--w)}
+.pclg{display:flex;gap:3px;margin-top:10px}
+.pclg>div{width:var(--w);display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:baseline;min-width:0}
+.pclg span{display:flex;align-items:center;gap:8px;font:700 19px Poppins;color:var(--ink)}
+.pclg span i{width:12px;height:12px;border-radius:4px;background:var(--c)}
+.pclg b{font:800 22px Poppins;color:var(--ink);justify-self:start}
+.pclg em{grid-column:1 / -1;font:500 17px Inter;font-style:normal;color:var(--muted);margin-top:2px}
+/* bloques territoriales · Sur con dos clientes ocupa el doble */
+.pcz{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr 2fr;gap:22px}
+.pczn{display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+.pczh{display:flex;align-items:center;justify-content:space-between;padding:0 6px;border-bottom:3px solid var(--c);padding-bottom:8px}
+.pczh span{display:flex;align-items:center;gap:10px;font:700 17px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.pczh span i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+.pczh b{font:800 22px Poppins;color:var(--ink)}
+.pczl{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:22px}
+/* ficha de cliente */
+.pcc{display:flex;flex-direction:column;min-height:0;text-align:left;background:#fff;border-radius:24px;overflow:hidden;border:1px solid rgba(15,23,42,.06);box-shadow:0 24px 50px -30px rgba(15,23,42,.4);transition:transform .35s var(--ease),box-shadow .35s}
+.pcc:hover{transform:translateY(-6px);box-shadow:0 30px 60px -28px rgba(15,23,42,.5)}
+.pcph{position:relative;flex:1 1 0;min-height:170px;background:center/cover;transform-origin:center}
+.pcph::before{content:"";position:absolute;inset:0;background:inherit;transform:scale(1.08);transition:transform 6s cubic-bezier(.1,.6,.2,1)}
+.spc.go .pcph::before{transform:scale(1)}
+.pcph{overflow:hidden}
+.pcsh{position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,13,34,.92) 0%,rgba(6,13,34,.35) 55%,rgba(6,13,34,.05) 100%)}
+.pcag{position:absolute;top:16px;left:16px;font:700 16px Inter;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--teal2)}
+.pcag.na{color:#B45309}
+.pcm .pcag{position:static}
+.pcnp{position:absolute;top:16px;right:16px;font:700 16px Inter;padding:6px 14px;border-radius:999px;background:var(--c);color:#fff}
+.pcnm{position:absolute;left:22px;right:22px;bottom:16px;color:#fff}
+.pcnm h3{font:700 30px/1.1 Poppins;letter-spacing:-.02em}
+.pcnm small{display:block;font:500 18px Inter;color:#CFE0F5;margin-top:4px}
+.pcin{flex:none;display:flex;flex-direction:column;gap:8px;padding:16px 22px 18px;border-top:4px solid var(--c)}
+.pcin p{font:500 19px/1.3 Inter;color:var(--ink2);min-height:50px}
+.pcin strong{font:800 42px/1 Poppins;letter-spacing:-.03em;color:var(--ink)}
+.pcft{display:flex;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--line);font:600 18px Inter;color:var(--ink)}
+.pcft em{margin-left:auto;font:600 16px Inter;font-style:normal;color:var(--muted);background:#F1F5F9;border-radius:999px;padding:4px 12px;white-space:nowrap}
+/* detalle */
+.pcm{display:grid;grid-template-columns:1fr 1.15fr;gap:28px}
+.pcmi{border-radius:20px;background:center/cover;min-height:440px}
+.pcmr{display:flex;flex-direction:column;gap:20px}
+.pcmk{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pcmk>div{display:flex;flex-direction:column;gap:6px;background:#F5F8FB;border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.pcmk b{font:800 30px Poppins;color:var(--ink)}
+.pcmk b.s{font:700 22px Poppins}
+.pcmv{display:flex;align-items:center;gap:10px;font:700 21px Poppins;color:var(--ink)}
+.pcml{display:flex;flex-direction:column;gap:10px}
+.pcmp{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:16px;padding:14px 18px;border-radius:16px;border:1px solid var(--line);background:#fff}
+.pcmp em{font:700 15px Inter;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--mc);border-radius:8px;padding:4px 10px}
+.pcmp span{font:600 20px/1.3 Inter;color:var(--ink)}
+.pcmp b{font:800 22px Poppins;color:var(--ink);white-space:nowrap}
+.pcmp small{font:600 16px Inter;color:var(--muted);white-space:nowrap}
+/* fichas informativas (sin detalle que abrir) */
+.pcc{cursor:default}
+.pcc:hover{transform:none;box-shadow:0 24px 50px -30px rgba(15,23,42,.4)}
+.pcsd{display:flex;flex-wrap:wrap;gap:6px 14px;font:600 17px Inter;color:var(--ink2)}
+.pcsd span{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.pcsd em{font:700 13px Inter;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--c);border-radius:6px;padding:3px 8px}
+/* fotografía de igual altura en todas las fichas; el pie se alinea abajo */
+.pcph{flex:none;height:190px;min-height:0}
+.pcin{flex:1;min-height:0}
+.pcft{margin-top:auto}
+.pcph{height:168px}
+/* estructura común: importe a la izquierda, detalle (plazo o proyectos por sede) a la derecha */
+.pcin{gap:10px}
+.pcin p{min-height:50px}
+.pcam{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:auto}
+.pcam strong{flex:none}
+.pcsd{flex-direction:column;flex-wrap:nowrap;align-items:flex-end;gap:6px;font:600 16px Inter}
+.pcsd em{font-size:12px;padding:3px 7px}
+.pcft{margin-top:0}
+.pcph{height:200px}
+/* venta actual + venta potencial (destello sutil, diferenciada) */
+.pck{grid-template-columns:auto auto auto 1fr 1fr 1.25fr;gap:0}
+.pck .pckk{padding:0 34px}
+.pck .pckk.a0{padding-left:0;border-left:0}
+.pck .pckk.v{border-left:0;padding-left:22px}
+.pcplus{font:300 54px/1 Poppins;font-style:normal;color:var(--muted2);padding:0 0 0 22px;align-self:end;margin-bottom:2px}
+.pckk.a0 b{color:var(--ink)}
+.pckk.v b{background:linear-gradient(100deg,#0F9C82 0%,#2EC4A6 35%,#B8FFF0 50%,#38BDF8 65%,#1E9BD7 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 0 rgba(46,196,166,0));animation:pcShine 3.6s ease-in-out infinite}
+@keyframes pcShine{0%,100%{background-position:100% 0;filter:drop-shadow(0 0 0 rgba(46,196,166,0))}50%{background-position:0 0;filter:drop-shadow(0 0 14px rgba(46,196,166,.45))}}
+/* cierre estimado (suma) con detalle sutil: venta actual + potencial */
+.pck{grid-template-columns:1.6fr 1fr 1fr 1.2fr}
+.pck .pckk.sm{padding-left:0;border-left:0}
+.pckk.sm b{color:var(--ink)}
+.pcdt{display:flex;align-items:baseline;gap:6px;margin-top:4px;font:500 16px Inter;color:var(--muted2);white-space:nowrap}
+.pcdt i{font-style:normal;color:var(--muted2)}
+.pcdt em{font-style:normal;font-weight:700;background:linear-gradient(100deg,#0F9C82 0%,#2EC4A6 35%,#9FF0DE 50%,#38BDF8 65%,#1E9BD7 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pcShine 3.6s ease-in-out infinite}
+/* detalle de la suma al costado del importe */
+.pckk.sm{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:20px;align-items:center}
+.pckk.sm .label{grid-column:1 / -1}
+.pckk.sm .pcdt{flex-direction:column;align-items:flex-start;gap:2px;margin-top:6px;padding-left:18px;border-left:2px solid var(--line);line-height:1.25}

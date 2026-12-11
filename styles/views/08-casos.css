@@ -1,0 +1,147 @@
+/* ============ 08 · CASOS DE ÉXITO ============ */
+.s7{background:var(--bg)}
+.s7 .bgp{position:absolute;inset:0;background:url(../../assets/img/viru.jpg) center/cover;opacity:.07;filter:grayscale(.6)}
+.s7 .bgs{position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(241,245,249,.8) 45%,var(--bg) 100%)}
+.s7>*{position:relative}
+.s7 .body{position:relative}
+.cview{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
+.cview.on{opacity:1;pointer-events:auto}
+.dst{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;height:100%}
+.dcard{position:relative;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;border:1px solid rgba(15,23,42,.07);background:#fff;box-shadow:0 24px 50px -32px rgba(15,23,42,.45);text-align:left;color:var(--ink);transition:.45s var(--ease);opacity:0;transform:translateY(30px)}
+.cview.on .dcard{opacity:1;transform:none}
+.dcard:hover{transform:translateY(-6px)!important;border-color:rgba(46,196,166,.6);box-shadow:0 30px 60px -30px rgba(46,196,166,.5)}
+.dcard .dimg{flex:1;min-height:280px;border-radius:0;border:0;border-bottom:1px solid var(--line)}
+.dcard .dimg.slot{border-radius:0}
+.dcard .dmon{position:absolute;left:22px;top:22px;font:800 17px Inter;letter-spacing:.18em;text-transform:uppercase;padding:7px 14px;border-radius:999px;background:rgba(6,13,34,.75);backdrop-filter:blur(8px);color:#5EEAD4}
+.dcard .dbd{padding:22px 26px;display:flex;flex-direction:column;gap:10px;flex:none}
+.dcard h4{font:700 31px/1.15 Poppins}
+.dcard .dpj{font:500 21px Inter;color:var(--ink2)}
+.dcard .dam{display:flex;align-items:baseline;gap:12px;margin-top:8px}
+.dcard .dam b{font:800 60px/1 Poppins;letter-spacing:-.03em;background:linear-gradient(180deg,#0B1736 30%,#13477A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dcard .dtg{display:flex;gap:6px;flex-wrap:wrap}
+.dcard .dft{display:flex;align-items:center;gap:12px;padding-top:12px;border-top:1px solid var(--line);font:600 19px Inter;color:var(--ink2)}
+.dcard .dft .go{margin-left:auto;font:700 18px Inter;color:var(--teal2);display:flex;align-items:center;gap:6px}
+.dcard .dft .go svg{width:16px;height:16px}
+.tl2{position:relative;height:100%}
+.tl2 .ax{position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;border-radius:3px;background:#DCE3EC}
+.tl2 .ax span{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;background:var(--frost);transition:width 1.6s var(--ease) .1s;box-shadow:0 0 16px rgba(46,196,166,.6)}
+.cview.on .tl2 .ax span{width:100%}
+.tl2 .mk{position:absolute;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;z-index:2}
+.tl2 .mk i{width:26px;height:26px;border-radius:50%;background:#fff;border:5px solid var(--teal);box-shadow:0 0 0 8px rgba(46,196,166,.15)}
+.tl2 .mk i.fu{border-color:var(--amber);border-style:dashed;box-shadow:none}
+.tl2 .mk i.no{border-color:#94A3B8;box-shadow:none}
+.tl2 .mk b{position:absolute;top:34px;font:800 26px Poppins;color:var(--ink);letter-spacing:.02em;white-space:nowrap}
+.tl2 .mk.u b{top:auto;bottom:34px}
+.tl2 .stem{position:absolute;width:2px;transform:translateX(-50%);background:linear-gradient(rgba(46,196,166,.15),rgba(46,196,166,.8))}
+.tl2 .stem.d{background:linear-gradient(rgba(46,196,166,.8),rgba(46,196,166,.15))}
+.tl2 .stem.fu{background:repeating-linear-gradient(180deg,var(--amber) 0 5px,transparent 5px 9px)}
+.hcard{position:absolute;width:410px;transform:translateX(-50%) translateY(16px);opacity:0;border-radius:22px;background:#fff;border:1px solid rgba(15,23,42,.08);box-shadow:0 20px 40px -28px rgba(15,23,42,.5);padding:0;cursor:pointer;text-align:left;color:var(--ink);transition:transform .6s var(--ease),opacity .6s,border-color .3s;z-index:3;display:grid;grid-template-columns:120px 1fr;overflow:hidden}
+.cview.on .hcard{opacity:1;transform:translateX(-50%)}
+.hcard:hover{border-color:rgba(46,196,166,.6);transform:translateX(-50%) translateY(-5px)!important}
+.hcard.fu{border:1.5px dashed rgba(245,165,36,.7);background:#FFFBF2}
+.hcard .slot{border-radius:0;border:0;border-right:1px solid var(--line);font-size:14px}
+.hcard .hb{padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.hcard .m{font:800 15px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--teal2)}
+.hcard.fu .m{color:#B7791F}
+.hcard b{font:600 23px/1.2 Poppins}
+.hcard .pj{font:500 18px Inter;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hcard strong{font:800 36px/1.1 Poppins;margin-top:4px}
+.hcard.empty{border-style:dashed;background:rgba(255,255,255,.6);box-shadow:none;grid-template-columns:1fr;cursor:default}
+.hcard.empty .hb{align-items:flex-start}
+.tlleg{display:flex;gap:20px;font:500 18px Inter;color:var(--muted)}
+.tlleg i{display:inline-block;width:16px;height:16px;border-radius:50%;border:3px solid var(--teal);margin-right:8px;vertical-align:-2px}
+.tlleg i.fu{border-color:var(--amber);border-style:dashed}
+/* ficha amplia de caso · lectura rápida: datos grandes, jerarquía título (encabezado) → cifra → valores → rótulos */
+.cm{display:flex;flex-direction:column;gap:20px}
+.cmk{display:grid;grid-template-columns:1fr 1fr 1.1fr 1.35fr;gap:14px}
+.cmk>div{background:#F5F8FB;border:1px solid var(--line);border-radius:18px;padding:16px 22px;display:flex;flex-direction:column;justify-content:center}
+.cmk b{display:block;font:700 27px/1.2 Poppins;color:var(--ink);margin-top:6px}
+.cmk b.big{font:800 44px/1.05 Poppins;letter-spacing:-.03em}
+.mrs{display:block;font:600 18px/1.35 Inter;color:var(--ink2);margin-top:6px}
+.cs{display:grid;grid-template-columns:1.12fr 1fr;gap:28px;height:540px}
+.csl,.csr{display:flex;flex-direction:column;gap:10px;min-height:0}
+.csr{justify-content:space-between;gap:16px}
+.csr>div{display:flex;flex-direction:column;gap:10px}
+.cs .evg{flex:1;min-height:0;display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
+.cs .evg .e1{grid-row:1/3}
+.cs .evg .e4{grid-column:2/4}
+.cs .evg .slot{font-size:18px}
+.cs .evg .slot small{font-size:15px}
+.cs .evg .slot svg{width:32px;height:32px}
+/* esfuerzo comercial y técnico (tres bloques) en la ficha del caso */
+.csr .cef{flex:1;min-height:0}
+.cef .eft{flex:1;align-content:space-evenly;padding:14px 22px;border-radius:18px;background:#F5F8FB;border:1px solid var(--line);--efv:30px;--efp:21px;row-gap:8px}
+/* vista general: responsables comerciales (compartidos apilados) y versiones de layout / presupuesto */
+.dcard .dav{display:flex;flex:none}
+.dcard .dav .avt+.avt{margin-left:-12px}
+.dcard .dvn{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.dcard .efk{margin-top:0;--efk:21px}
+.hcard .efk{margin-top:6px;padding-top:8px;gap:8px;--efk:18px}
+.hcard .efk b{font:800 var(--efk)/1.2 Poppins}
+.hcard .efk small{font-size:12px}
+.trv{display:flex;gap:12px}
+.trv>div{flex:1;display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:18px;background:linear-gradient(120deg,#0B1736,#13245A);color:#fff}
+.trv b{font:600 23px Poppins;display:block}
+.trv span{font:600 15px Inter;letter-spacing:.1em;text-transform:uppercase;color:#7DD3FC}
+
+
+/* próximos cierres (diciembre): diferenciados de las ventas registradas · borde discontinuo y tono azul */
+.hcard.prox{grid-template-columns:1fr;border:2px dashed #7DD3FC;background:linear-gradient(160deg,#F0F9FF,#fff)}
+.hcard.prox .m{color:#0369A1}
+.hcard.prox .pj{white-space:normal}
+.hcard.prox .px{display:inline-flex;align-items:center;gap:6px;font:700 16px Inter;color:#0369A1}
+.hcard.prox .px svg{width:16px;height:16px}
+.hcard.prox.star{width:450px;border:2px solid #0EA5E9;background:linear-gradient(150deg,#E0F2FE,#fff 70%);box-shadow:0 26px 50px -26px rgba(14,165,233,.65)}
+.hcard.prox.star strong{color:#0369A1}
+.hcard.prox:hover{border-color:#0EA5E9}
+
+/* línea de tiempo: nombres y proyectos completos (sin puntos suspensivos) */
+.hcard b{overflow-wrap:break-word}
+.hcard .pj{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3}
+
+/* relación del cliente (solo en destacados y en la ficha; la línea de tiempo no la muestra) */
+.dcard .drs{font:600 18px Inter;color:var(--ink2)}
+
+/* venta confirmada por registrar (DATA.ventasPorConfirmar · p. ej. FRUGLOBE): tarjeta con la misma estructura, borde violeta discontinuo
+   y, si su mes está ocupado, ubicada en el lado libre del mes vecino con un conector discontinuo hacia su mes */
+.hcard.conf{border:2px dashed #A78BFA;background:linear-gradient(160deg,#F7F4FF,#fff 70%)}
+.hcard.conf:hover{border-color:#7C3AED}
+.hcard.conf .m{color:#6D28D9}
+.hcard.conf strong .pendv{font:600 19px Inter!important;color:#6D28D9!important}
+.hcard.conf .px{font:700 14px Inter;letter-spacing:.04em;color:#7C3AED}
+.tl2 .stem.cf{background:repeating-linear-gradient(180deg,#A78BFA 0 5px,transparent 5px 9px)}
+.tl2 .cfl{position:absolute;height:35px;border:0 dashed #A78BFA;pointer-events:none;opacity:0;transition:opacity .6s var(--ease) .6s}
+.cview.on .tl2 .cfl{opacity:1}
+.tl2 .cfl.u{top:calc(50% - 70px);border-bottom-width:2px}
+.tl2 .cfl.d{top:calc(50% + 35px);border-top-width:2px}
+.tl2 .cfl.l{border-left-width:2px}.tl2 .cfl.u.l{border-bottom-left-radius:14px}.tl2 .cfl.d.l{border-top-left-radius:14px}
+.tl2 .cfl.r{border-right-width:2px}.tl2 .cfl.u.r{border-bottom-right-radius:14px}.tl2 .cfl.d.r{border-top-right-radius:14px}
+.cmx{display:grid;grid-template-columns:1fr 1.3fr;gap:14px}
+.cmx>div{padding:14px 20px;border-radius:18px;border:1.5px dashed #C4B5FD;background:#FAF8FF}
+.cmx p{font:500 19px/1.4 Inter;color:var(--ink2);margin-top:6px}
+.cmx + .cs{height:470px}
+/* destacados con cierre pendiente de registro: cuatro tarjetas */
+.dst.d4{grid-template-columns:repeat(4,1fr);gap:18px}
+.dst.d4 .dcard .dimg{min-height:220px}
+.dst.d4 .dcard .dbd{padding:18px 20px}
+.dst.d4 .dcard h4{font-size:26px}
+.dst.d4 .dcard .dpj{font-size:18px}
+.dst.d4 .dcard .dam b{font-size:48px}
+.dst.d4 .dcard .drs{font-size:16px}
+.dst.d4 .dcard .dmon{font-size:15px;left:16px;top:16px}
+
+/* Destacados 2026 · composición uniforme: todas las tarjetas comparten las mismas filas (subgrid), de modo que
+   fotografías, nombres, descripciones, chips, importes y pie quedan alineados aunque cambie la extensión del texto */
+.dst{grid-template-rows:minmax(0,1fr) repeat(6,auto);row-gap:0}
+.dst .dcard{grid-row:span 7;display:grid;grid-template-rows:subgrid;row-gap:0}
+.dst .dcard .dimg{min-height:0;height:100%}
+.dst .dcard .dbd{display:contents}
+.dst .dcard .dbd>*{margin:0;padding:10px 26px 0;min-width:0}
+.dst .dcard .dbd>h4{padding-top:22px}
+.dst .dcard .dtg{align-content:start;padding-top:12px}
+.dst .dcard .drs{padding-top:10px}
+.dst .dcard .dam{padding-top:14px;align-items:flex-end}
+.dst .dcard .dft{margin:14px 26px 0;padding:12px 0 20px}
+.dst.d4 .dcard .dbd>*{padding-left:20px;padding-right:20px}
+.dst.d4 .dcard .dbd>h4{padding-top:18px}
+.dst.d4 .dcard .dft{margin-left:20px;margin-right:20px;padding-left:0;padding-right:0}

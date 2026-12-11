@@ -1,0 +1,72 @@
+/* =========================================================================
+   CARRERA HACIA LA META (components/race-chart.js)
+   Carril: [ejecutivo] [pista con barra, tramo proyectado y fotografía en la punta] [indicadores]
+   ========================================================================= */
+.rc{position:relative;height:100%;display:flex;flex-direction:column;--wW:280px;--kW:230px;--gp:20px;--pad:52px}
+.rc-mo{position:absolute;right:calc(var(--kW) + var(--gp) + var(--pad));top:-6px;text-align:right;pointer-events:none}
+.rc-mo b{display:block;font:800 112px/1 Poppins;letter-spacing:-.04em;color:rgba(15,23,42,.06)}
+.rc-mo span{font:700 16px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--muted2)}
+.rc-grid{position:absolute;top:0;bottom:34px;left:calc(var(--wW) + var(--gp) + var(--pad));right:calc(var(--kW) + var(--gp) + var(--pad));pointer-events:none}
+.rc-ticks i{position:absolute;top:0;bottom:0;width:1px;background:repeating-linear-gradient(180deg,#E3E9F1 0 4px,transparent 4px 9px)}
+.rc-goal{position:absolute;top:-4px;bottom:0;width:3px;margin-left:-1.5px;background:linear-gradient(#F5A524,rgba(245,165,36,.25));border-radius:2px;display:none;z-index:1}
+.rc.pct .rc-goal{display:block}
+.rc-goal span{position:absolute;top:-2px;left:8px;font:800 16px Inter;letter-spacing:.08em;text-transform:uppercase;color:#B7791F;white-space:nowrap}
+.rc-lanes{position:relative;flex:1;min-height:0}
+.rc-l{position:absolute;left:0;right:0;top:0;display:grid;grid-template-columns:var(--wW) 1fr var(--kW);gap:var(--gp);align-items:center;border-radius:20px;cursor:pointer;transition:transform .7s var(--ease),background .35s,opacity .35s}
+.rc-l::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:1px;background:var(--line)}
+.rc-l:hover{background:rgba(241,245,249,.7)}
+/* todas las fotografías con igual intensidad: la selección se indica con fondo y acento, sin atenuar a los demás */
+.rc-l.on{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 10%,#fff),rgba(255,255,255,0) 70%)}
+.rc-l.on::before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:5px;border-radius:3px;background:var(--c)}
+.rc-who{padding-left:20px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.rc-who b{font:700 28px/1.1 Poppins;color:var(--ink)}
+.rc-who small{font:600 18px Inter;color:var(--muted)}
+.rc-who em{align-self:flex-start;margin-top:4px;font:700 15px Inter;font-style:normal;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,#fff);color:color-mix(in srgb,var(--c) 70%,#0F172A)}
+.rc-trk{position:relative;height:100%;margin:0 var(--pad)}
+.rc-rail,.rc-fill,.rc-proj{position:absolute;left:0;top:50%;height:34px;margin-top:-17px;border-radius:12px}
+.rc-rail{right:0;background:#EEF2F7}
+.rc-fill,.rc-proj{width:100%;transform-origin:0 50%;transform:scaleX(0);will-change:transform}
+.rc-fill{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 45%,#fff),var(--c));box-shadow:0 10px 22px -14px var(--c)}
+.rc-proj{display:none;background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--c) 55%,transparent) 0 6px,color-mix(in srgb,var(--c) 18%,transparent) 6px 12px);border:2px dashed var(--c);box-sizing:border-box}
+.rc.proy .rc-proj{display:block}
+.rc-flag{position:absolute;left:0;top:50%;width:3px;height:60px;margin:-30px 0 0 -1.5px;border-radius:2px;background:#F5A524;z-index:2}
+.rc-flag span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:800 14px Inter;letter-spacing:.08em;text-transform:uppercase;color:#B7791F}
+.rc-head{position:absolute;left:0;top:50%;width:0;height:0;z-index:3;will-change:transform}
+.rc-ph{position:absolute;left:-44px;top:-44px;width:88px;height:88px;border-radius:50%;background:#E2E8F0 50% 18%/cover;border:4px solid #fff;box-shadow:0 0 0 3px var(--c),0 14px 26px -12px rgba(15,23,42,.6);transition:filter .4s,opacity .4s,box-shadow .4s}
+.rc-val{position:absolute;left:0;bottom:50px;transform:translateX(-50%);display:flex;align-items:baseline;gap:8px;white-space:nowrap;padding:3px 10px;border-radius:10px;background:rgba(255,255,255,.9)}
+.rc-val b{font:800 24px Poppins;color:var(--ink)}
+.rc-val em{font:800 19px Inter;font-style:normal;color:color-mix(in srgb,var(--c) 70%,#0F172A)}
+.rc-val em:empty{display:none}
+.rc-l.wait .rc-ph{filter:grayscale(.7);box-shadow:0 0 0 3px #CBD5E1}
+.rc-l.wait .rc-val{opacity:.55}
+.rc-l.win .rc-ph{box-shadow:0 0 0 3px #F5A524,0 0 22px 2px rgba(245,165,36,.65)}
+.rc-kpi{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding-right:16px}
+.rk-p{grid-column:1/-1;display:flex;align-items:baseline;gap:10px}
+.rk-p b{font:800 40px/1 Poppins;letter-spacing:-.03em;color:var(--ink)}
+.rk-p.ok b{color:var(--teal2)}
+.rk-p span{font:600 16px Inter;color:var(--muted)}
+.rk-r span{display:block;font:700 14px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.rk-r b{font:700 21px Poppins;color:var(--ink)}
+.rk-r .pendv{font:600 17px Inter!important}
+.rk-n{grid-column:1/-1;font:600 15px Inter;color:#B7791F}
+.rc-axis{position:relative;height:34px;margin:0 calc(var(--kW) + var(--gp) + var(--pad)) 0 calc(var(--wW) + var(--gp) + var(--pad))}
+.rc-axis span{position:absolute;top:10px;transform:translateX(-50%);font:600 16px Inter;color:var(--muted);white-space:nowrap}
+
+/* sin metas: la pista ocupa el ancho de la columna de indicadores; la cifra en la punta gana protagonismo */
+.rc.nokpi{--kW:0px;--gp:16px}
+.rc.nokpi .rc-kpi{display:none}
+.rc.nokpi .rc-l{grid-template-columns:var(--wW) 1fr}
+.rc.nokpi .rc-val b{font-size:28px}
+.rc-mo{z-index:0}
+.rc-mo b{color:rgba(15,23,42,.045)}
+
+/* mes del corte: rótulo legible en su propia franja sobre los carriles (no queda detrás de las barras ni se recorta) */
+.rc{padding-top:46px}
+.rc-grid{top:46px}
+.rc-mo{top:2px;display:flex;align-items:baseline;gap:10px;z-index:2}
+.rc-mo b{font:800 28px/1 Poppins;letter-spacing:-.01em;color:var(--ink2)}
+.rc-mo span{font:700 16px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* «Cumplimiento» sobre el porcentaje */
+.rk-p.cm{flex-direction:column;align-items:flex-start;gap:4px}
+.rk-p.cm span{font:700 15px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
