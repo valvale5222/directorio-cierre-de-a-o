@@ -58,3 +58,32 @@
 .kp4 .mgk b small{font:700 22px Poppins;letter-spacing:0;color:var(--muted)}
 .kp4 .mgk .mb{margin:6px 0 4px;background:repeating-linear-gradient(-45deg,#EDE9FE 0 4px,#E2E8F0 4px 8px)}
 .kp4 .mgk .mb s{background:linear-gradient(90deg,#C4B5FD,#8B5CF6);border-radius:4px}
+
+/* composición simplificada: cifra protagonista + gráfico amplio */
+.s2 .body{grid-template-columns:500px 1fr;gap:40px}
+.s2 .lft{justify-content:center}
+.s2 .hero .label{font-size:22px}
+.s2 .big{font-size:150px}
+.s2 .big small{font-size:54px;margin-top:18px}
+.s2 .big sup{font-size:52px;margin-top:18px}
+.s2 .bigcap{font-size:23px;margin-top:22px}
+.s2 .bigcap .tag{font-size:22px;padding:8px 16px}
+.s2 .evoP{padding:24px 30px 18px}
+
+/* composición panorámica: franja superior con el resultado + gráfico a todo el ancho */
+.s2 .body{display:flex;flex-direction:column;gap:18px}
+.s2 .lft{display:block;flex:none;padding-bottom:18px;border-bottom:1px solid rgba(15,23,42,.08)}
+.s2 .hero{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:44px;align-items:end}
+.s2 .hero .label{grid-column:1/-1;font-size:22px}
+.s2 .big{font-size:128px;margin-top:6px}
+.s2 .big small{font-size:50px;margin-top:16px}
+.s2 .big sup{font-size:48px;margin-top:16px}
+.s2 .bigcap{margin:0 0 14px;font-size:26px}
+.s2 .bigcap .tag{font-size:26px;padding:9px 18px}
+.s2 .evoP{flex:1;min-height:0;background:none;border:0;box-shadow:none;border-radius:0;padding:0;gap:10px}
+.s2 .evoP::before,.s2 .evoP::after{display:none}
+.s2 .evoP .phd .label{font-size:20px}
+.s2 .yrs button{font-size:19px;padding:6px 14px}
+.s2 #evo{flex:1;width:100%;min-height:0;margin:0}
+.s2 .evoP .phd{justify-content:flex-start;gap:28px}
+.s2 .evoP .phd .tools{margin-left:auto}

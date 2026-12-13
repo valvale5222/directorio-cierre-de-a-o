@@ -129,3 +129,16 @@
 .hx>.pd{--d0:.35s;height:100%;border-radius:inherit;box-shadow:none}
 .s6 .headrow h2{transition:max-height .5s var(--ease),opacity .35s,margin .5s var(--ease);max-height:140px}
 .s6.hxsel .headrow h2{max-height:0;opacity:0;margin-top:0;overflow:hidden}
+
+/* revelación progresiva: fotografía (cortina ascendente) y luego el importe de cada proyecto */
+.slide.active .hfc .hph{animation:hcRev .8s cubic-bezier(.22,1,.36,1) both}
+.slide.active .hfc .hcb strong{animation:rise .5s var(--ease) both}
+.hrow .hc:nth-child(1) .hph{animation-delay:.22s}.hrow .hc:nth-child(1) .hcb strong{animation-delay:.62s}
+.hrow .hc:nth-child(2) .hph{animation-delay:.32s}.hrow .hc:nth-child(2) .hcb strong{animation-delay:.72s}
+.hrow .hc:nth-child(3) .hph{animation-delay:.42s}.hrow .hc:nth-child(3) .hcb strong{animation-delay:.82s}
+.hrow .hc:nth-child(4) .hph{animation-delay:.52s}.hrow .hc:nth-child(4) .hcb strong{animation-delay:.92s}
+.hrow .hc:nth-child(5) .hph{animation-delay:.62s}.hrow .hc:nth-child(5) .hcb strong{animation-delay:1.02s}
+@keyframes hcRev{from{clip-path:inset(100% 0 0 0);opacity:.4}to{clip-path:inset(0 0 0 0);opacity:1}}
+/* zoom fotográfico mínimo dentro del contenedor */
+.hfc .hph.img{transition:transform .6s var(--mo-out)}
+.hrow:not(.sel) .hc:hover .hph.img{transform:scale(1.035)}

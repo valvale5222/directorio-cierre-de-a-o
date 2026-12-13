@@ -2,6 +2,7 @@
    ANIMACIONES · contadores, crecimiento de barras y trazado de líneas
    ========================================================================= */
 function countUp(el, to, f = v => trimN(v, 2), dur = 1500) {
+  if (RM.matches) { el.textContent = f(to); return; }
   const t0 = performance.now();
   const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = f(to * e); if (k < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step); later(() => el.textContent = f(to), dur + 150);
@@ -41,4 +42,13 @@ function drawLines(svg, dur = 1.1, st = .08) {
     p.animate([{ strokeDashoffset: l }, { strokeDashoffset: 0 }], { duration: dur * 1000, delay: i * st * 1000, easing: ease, fill: 'backwards' }); });
   const end = dur + Math.max(0, ps.length - 1) * st;
   $$('.after', svg).forEach(g => g.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: Math.max(0, end - .1) * 1000, easing: 'ease', fill: 'backwards' }));
+}
+
+/** Interpolación breve entre el valor anterior y el nuevo (filtros): no bloquea ni retrasa el resto de la vista. */
+function tweenNum(el, from, to, f, dur = 450) {
+  if (!el) return;
+  if (RM.matches || from === to) { el.textContent = f(to); return; }
+  const t0 = performance.now(), tok = (el._tw = (el._tw || 0) + 1);
+  const step = t => { if (el._tw !== tok) return; const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = f(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
+  el.textContent = f(from); requestAnimationFrame(step);
 }

@@ -31,7 +31,7 @@ DC.mount(`
   const AG = DATA.agenda2027, pend = '<span class="pendv">Por completar</span>', DUR = 4200;
   const B = [
     // fortalecimiento interno: sin subtítulo ni avatares del equipo en el encabezado (más espacio para los workshops)
-    { k:'in', n:'Fortalecimiento interno', sub:'', i:'cap', c:'#A78BFA', kind:'Workshop', items: AG.talleres },
+    { k:'in', n:'Fortalecimiento interno', sub:'', i:'cap', c:'#A78BFA', kind:'Workshop', items: AG.talleres.filter(t => !t.oculto) },
     { k:'mk', n:'Presencia en el mercado', sub:'Ferias y eventos del sector', i:'megaphone', c:'#2EC4A6', kind:'Feria', items: AG.ferias,
       f: t => [['Ciudad', t.ciudad], ['Lugar', t.lugar], ['Fecha', t.fecha]] }
   ];
@@ -39,7 +39,7 @@ DC.mount(`
   let sel = null, item = 0, gi = 0, timer = null;
   const ini = s => s.replace(/\(.*?\)/g, '').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
   const logo = (t, cls = '') => t.logo ? `<span class="aglg ${cls}"><img src="${t.logo}" alt="${t.n}"></span>` : `<span class="aglg ph ${cls}" title="Logo por cargar">${ini(t.n)}</span>`;
-  const chip = (icn, v, ph) => `<span class="agch ${v ? '' : 'pd'}">${ic(icn)}${v || ph}</span>`;
+  const chip = (icn, v, ph) => `<span class="agch ${v ? '' : 'nd'}">${ic(icn)}${v || ph}</span>`;
   const num = (t, j) => t.code ? t.code.replace(/^WS/, '') : String(j + 1).padStart(2, '0');
   // persona con su fotografía del equipo (si existe) o sus iniciales
   const pic = (n, s) => { const f = fotoDe(n.replace(/\s*\(.*\)$/, '')); return f ? `<img class="agav" src="${f}" alt="" style="width:${s}px;height:${s}px">` : `<span class="agav ph" style="width:${s}px;height:${s}px">${ini(n)}</span>`; };
@@ -54,9 +54,10 @@ DC.mount(`
       <defs><linearGradient id="agGr" x1="0" x2="1"><stop offset="0" stop-color="#2EC4A6"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs></svg>
       ${b.items.map((t, j) => `<button class="agf ${j % 2 ? 'dn' : 'up'}" data-j="${j}" style="--d:${j};--j:${j};--n:${b.items.length - 1}">
         <i class="agdot"></i>
-        <div class="agfc"><div class="agfi">${t.logo ? `<img src="${t.logo}" alt="${t.n}">` : logo(t)}</div>
+        <div class="agfc ${anc(t)}"><div class="agfi">${t.logo ? `<img src="${t.logo}" alt="${t.n}">` : logo(t)}</div>
           <b>${t.n}</b><span class="agfm">${chip('pin', t.ciudad, '')}${chip('clock', t.fecha, 'Fecha por definir')}</span></div></button>`).join('')}</div>`;
-  const cpList = b => `<div class="agcp">${b.items.map((t, j) => `<button data-j="${j}">${b.k === 'mk' ? logo(t, 'sm') : `<span class="agn sm">${num(t, j)}</span>`}<span><b>${t.n}</b><small>${b.k === 'mk' ? t.ciudad : t.fecha || 'Fecha por definir'}</small></span></button>`).join('')}</div>`;
+  const anc = t => /\(ancla/i.test(t.n) ? 'anc' : '';   // ferias ancla: destello sutil y periódico en el borde
+  const cpList = b => `<div class="agcp">${b.items.map((t, j) => `<button data-j="${j}" class="${b.k === 'mk' ? anc(t) : ''}">${b.k === 'mk' ? logo(t, 'sm') : `<span class="agn sm">${num(t, j)}</span>`}<span><b>${t.n}</b><small>${b.k === 'mk' ? `${t.ciudad} · ${t.fecha || 'Fecha por definir'}` : t.fecha || 'Fecha por definir'}</small></span></button>`).join('')}</div>`;
 
   $('#agw').innerHTML = B.map((b, bi) => `<div class="agb ${b.k}" data-b="${bi}" style="--c:${b.c}">
       <div class="agh"><span class="agi">${ic(b.i)}</span><div><span class="label">${b.k === 'in' ? 'Workshops' : 'Ferias'} · ${N(b.items.length)}</span><h3>${b.n}</h3>${b.sub ? `<p>${b.sub}${b.k === 'mk' ? ` · ${cities.join(' · ')}` : ''}</p>` : ''}</div></div>
@@ -76,14 +77,15 @@ DC.mount(`
   function wsInfo(b, t) {
     const role = (lbl, n) => `<div class="agrl">${n ? pic(n, 54) : '<span class="agav ph" style="width:54px;height:54px">—</span>'}<div><span>${lbl}</span><b>${n || pend}</b></div></div>`;
     return `<div class="agL">${gallery(b, t)}
-        <div class="agfe ${t.fecha ? '' : 'pd'}">${ic('clock')}<div><span>Fecha</span><b>${t.fecha || 'Por definir'}</b></div></div>
-        <div class="agrs">${role('Expositor', t.expositor)}${role('Moderadora', t.moderadora)}</div></div>
+        <div class="agfe ${t.fecha ? '' : 'nd'}">${ic('clock')}<div><span>Fecha</span><b>${t.fecha || 'Por definir'}</b></div></div>
+        <div class="agrs ${t.moderadora === null ? 'one' : ''}">${role('Expositor', t.expositor)}${t.moderadora === null ? '' : role('Moderadora', t.moderadora)}</div></div>
       <div class="agi2">${head(b, t)}
         <div class="agwt"><h3>${t.n}</h3>${t.lema ? `<p>${t.lema}</p>` : ''}</div>
         <div class="agpp"><span class="agsl">Participantes</span><div class="agpl">
           ${(t.grupos || []).map(g => `<span class="agpg">${ic('users')}${g}</span>`).join('')}
           ${(t.personas || []).map(p => `<span class="agpn">${pic(p, 26)}${p}</span>`).join('')}
           ${!(t.grupos || []).length && !(t.personas || []).length ? pend : ''}</div></div>
+        ${(t.temas || []).length ? `<div class="agtx"><span class="agsl">${t.temasLbl || 'Temas propuestos'}</span><ul>${t.temas.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}
         ${selector(b)}</div>`;
   }
   /* feria: fotografía + objetivo a la izquierda · logo, nombre y datos a la derecha (sin selector inferior) */
@@ -126,6 +128,7 @@ DC.mount(`
   }
   $$('#agw .agb').forEach(el => el.onclick = e => {
     const bi = +el.dataset.b;
+    if (B[bi].k === 'mk') return;   // ferias: solo vista (no se expanden)
     if (e.target.closest('[data-x]')) { sel = null; return render(); }
     const d = e.target.closest('.agdots button'); if (d) { slideTo(+d.dataset.k); return play(); }
     const j = e.target.closest('[data-j]'); if (j) return open(bi, +j.dataset.j);
@@ -133,6 +136,6 @@ DC.mount(`
   });
   $('#agBack').onclick = () => { sel = null; render(); };
   addEventListener('keydown', e => { if (e.key === 'Escape' && sel != null && $('.sag').classList.contains('active')) { sel = null; render(); } });
-  DC.enter['agenda'] = () => { sel = null; item = 0; render(); };
+  DC.enter['agenda'] = () => { sel = 0; item = 0; render(); };   // inicia con el WS01 desplegado
   DC.leave['agenda'] = () => stop();
 })();

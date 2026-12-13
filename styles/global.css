@@ -119,3 +119,24 @@ s{text-decoration:none}
 /* título de vista (+2 pt) */
 .eyebrow{font-size:21px}
 .eyebrow b{font-size:21px}
+.slide.off{display:none!important}
+
+/* ===================== DIRECCIÓN DE ARTE · MOVIMIENTO ===================== */
+:root{--mo:cubic-bezier(.22,.61,.36,1);--mo-out:cubic-bezier(.22,1,.36,1)}
+/* transición entre vistas: fundido + desplazamiento sutil según el sentido (≈400 ms) */
+.slide{transform:translateX(34px);transition:opacity .4s var(--mo),transform .42s var(--mo),visibility 0s linear .42s}
+.slide.past{transform:translateX(-34px)}
+.slide.active{transform:none;transition:opacity .4s var(--mo),transform .42s var(--mo),visibility 0s}
+/* la vista que sale se desvanece un poco antes: sin superposición densa ni destellos */
+.slide:not(.active){transition:opacity .3s var(--mo),transform .42s var(--mo),visibility 0s linear .42s}
+/* logo de Comercial: tamaño, margen y alineación uniformes, sin recuadro ni animación */
+.cmlogo{position:absolute;top:38px;right:96px;height:44px;width:auto;z-index:4;pointer-events:none;user-select:none}
+/* microinteracciones generales */
+.orow{transition:transform .25s var(--mo-out),box-shadow .25s var(--mo-out)}
+.s8 .orow:hover{transform:translateY(-2px);box-shadow:0 18px 34px -26px rgba(15,23,42,.45)}
+.seg button,.flt button,.srt{transition:background-color .2s,color .2s,box-shadow .2s,border-color .2s}
+/* movimiento reducido del sistema: sin desplazamientos ni animaciones largas */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0s!important}
+  .slide,.slide.past{transform:none!important}
+}

@@ -1,62 +1,81 @@
 /* =========================================================================
-   VISTA · Proyectos por cerrar · cierre proyectado diciembre 2026
-   Indicadores, distribución territorial y fichas por cliente agrupadas por
-   zona (DATA.porCerrar). Los datos comunes (país, etapa, sistema, probabilidad
-   y cierre) se muestran una sola vez. Orden: venta · zonas · distribución territorial.
-   No suma a la venta real (corte noviembre 2026).
+   VISTA · Proyectos por cerrar · diciembre 2026
+   Dos bloques visibles a la vez:
+   · Cierres confirmados (pendientes de registro en el sistema): DATA.porCerrar.confirmados,
+     con datos de DATA.ventasPorConfirmar / DATA.proximosCierres / DATA.objetivos.
+   · Proyectos en negociación (80 %): DATA.porCerrar.clientes.
+   Franja inferior: totales de ambos bloques y potencial de diciembre (sin ponderar).
+   No suma a la venta adjudicada al corte de noviembre.
    ========================================================================= */
 DC.mount(`
 <section data-view="porcerrar" class="slide spc mist" data-act="1" data-title="Proyectos por cerrar">
   <div class="headrow">
     <div>
       <div class="eyebrow a" style="--i:0"><b>00</b>Proyectos por cerrar</div>
-      <p class="pcsub a" style="--i:1">Cierre proyectado · Diciembre 2026</p>
     </div>
   </div>
   <div class="body pcb">
-    <div class="pck a" style="--i:2" id="pcK"></div>
-    <div class="pcz a" style="--i:3" id="pcZ"></div>
-    <div class="pcd a" style="--i:4" id="pcD"></div>
+    <div class="pcg">
+      <div class="pcbk ok a" style="--i:1">
+        <div class="pcbh"><div><h3>Cierres confirmados</h3><span>Pendientes de registro en sistema</span></div><b id="pcTa"></b></div>
+        <div class="pcl2" id="pcA"></div>
+      </div>
+      <div class="pcbk ng a" style="--i:2">
+        <div class="pcbh"><div><h3>Proyectos en negociación</h3><span>Probabilidad de cierre del 80%</span></div><b id="pcTb"></b></div>
+        <div class="pcl5" id="pcB"></div>
+      </div>
+    </div>
+    <div class="pck a" style="--i:3" id="pcK"></div>
   </div>
 </section>
 `);
 
 (() => {
-  const D = DATA.porCerrar, C = D.comun, ZO = ['NORTE', 'CENTRO', 'SUR'];
-  const mm = v => v / 1e6;
-    const CL = D.clientes.map(c => ({ ...c, imp: sum(c.pr.map(p => p.imp)) }));
-  const TOT = sum(CL.map(c => c.imp)), NP = sum(CL.map(c => c.pr.length));
-  const ZN = ZO.map(z => { const l = CL.filter(c => c.z === z); return { z, l, imp: sum(l.map(c => c.imp)), np: sum(l.map(c => c.pr.length)) }; });
-  const dur = c => { const ds = [...new Set(c.pr.map(p => p.dur))]; if (ds.length < 2) return ds[0]; const n = ds.map(d => parseInt(d)).sort((a, b) => a - b); return `${n[0]}–${n[n.length - 1]} meses`; };
-  const img = c => c.fotos && c.fotos.length ? c.fotos[0] : c.img || (DATA.imgZona && DATA.imgZona[c.z] ? DATA.imgZona[c.z].src : `assets/img/zonas/${c.z.toLowerCase()}.svg`);
-  const tag = c => `<span class="pcag ${c.agro ? 'ag' : 'na'}">${c.agro ? 'Agro' : 'No agro'}</span>`;
+  const D = DATA.porCerrar, C = D.comun, mm = v => v / 1e6;
+  const ZX = { EXTERIOR: { lbl: 'Exterior', c: '#64748B' } };
+  const zc = z => ZX[z] ? ZX[z].c : ZC(z), zl = z => ZX[z] ? ZX[z].lbl : 'Zona ' + ZL(z);
+  const fotoZ = z => DATA.imgZona && DATA.imgZona[z] ? DATA.imgZona[z].src : 'assets/img/cover.jpg';
 
-  /* ---------- indicadores y datos comunes ---------- */
-  // venta actual (histórico, corte noviembre) + venta potencial de diciembre (destacada, no suma a la venta real)
-  const VA = BASE.ventas[BASE.fuente.anio || 2026] || BASE.ventas[2026];
-  $('#pcK').innerHTML = `<div class="pckk sm"><span class="label">Cierre estimado 2026</span><b>${M(VA + mm(TOT))}</b>
-      <small class="pcdt"><span>${M(VA)} venta actual</span><span><i>+</i> <em>${M(mm(TOT))} potencial</em></span></small></div>`
-    + [['Proyectos', NP], ['Clientes', CL.length], ['Probabilidad de éxito', `${C.prob}%`]].map(([l, v], i) => `<div class="pckk ${i === 2 ? 'p' : ''}"><span class="label">${l}</span><b>${v}</b></div>`).join('');
+  /* ---------- cierres confirmados (registros existentes, sin duplicar) ---------- */
+  const OBJ = Object.values(DATA.objetivos || {}).flatMap(o => o.vendidos || []);
+  const OK = (D.confirmados || []).map(n => {
+    const a = (DATA.ventasPorConfirmar || []).find(x => x.n === n) || {}, b = (DATA.proximosCierres || []).find(x => x.n === n) || {};
+    const k = n.split(' ')[0].toLowerCase(), o = OBJ.find(x => x.cli && x.cli.toLowerCase().startsWith(k));
+    const z = a.z || b.z;
+    return { n, z, vend: a.vend || b.vend, imp: a.importe || b.v || 0,
+      req: o ? o.req : (a.rf || b.rf ? `Sistema de frío · ${a.rf || b.rf}` : ''),
+      img: (a.fotos && a.fotos[0]) || (b.fotos && b.fotos[0]) || fotoZ(z) };
+  });
 
-  /* ---------- distribución territorial ---------- */
-  $('#pcD').innerHTML = `<div class="pcdh"><span class="label">Distribución territorial</span><b>${M(mm(TOT))}</b></div>
-    <div class="pcbar">${ZN.map((z, i) => `<i style="--w:${z.imp / TOT * 100}%;--c:${ZC(z.z)};--d:${i * .18}s"></i>`).join('')}</div>
-    <div class="pclg">${ZN.map(z => `<div style="--w:${z.imp / TOT * 100}%;--c:${ZC(z.z)}"><span><i></i>${ZL(z.z)}</span><b>${M(mm(z.imp))}</b><em>${P(z.imp / TOT * 100)} · ${z.np} ${z.np === 1 ? 'proyecto' : 'proyectos'}</em></div>`).join('')}</div>`;
+  /* ---------- en negociación ---------- */
+  const NG = D.clientes.map(c => ({ ...c, imp: mm(sum(c.pr.map(p => p.imp))), img: c.fotos && c.fotos.length ? c.fotos[0] : c.img || fotoZ(c.z) })).sort((a, b) => b.imp - a.imp);
+  const TA = sum(OK.map(c => c.imp)), TB = sum(NG.map(c => c.imp));
 
-  /* ---------- bloques territoriales con fichas de cliente ---------- */
-  const card = c => `<div class="pcc" style="--c:${ZC(c.z)}">
-      <div class="pcph" style="background-image:url('${img(c)}')"><div class="pcsh"></div>${tag(c)}
-        ${c.pr.length > 1 ? `<span class="pcnp">${c.pr.length} proyectos</span>` : ''}
-        <div class="pcnm"><h3>${c.n}</h3>${c.sub ? `<small>${c.sub}</small>` : ''}</div></div>
+  $('#pcTa').textContent = M(TA);
+  $('#pcTb').textContent = M(TB);
+  $('#pcA').innerHTML = OK.map(c => `<div class="pcc pcf" style="--c:${zc(c.z)}">
+      <div class="pcph" style="background-image:url('${c.img}')"><div class="pcsh"></div>
+        <span class="pcok"><i></i>Cierre confirmado</span></div>
+      <div class="pcin">
+        <h3>${c.n}</h3><p>${c.req}</p>
+        <div class="pcmeta"><span class="pcz"><i></i>${zl(c.z)}</span><span class="pcvd">${avatar(fotoDe(c.vend), 40)}${c.vend}</span></div>
+        <strong>${M(c.imp)}</strong>
+      </div></div>`).join('');
+
+  $('#pcB').innerHTML = NG.map((c, i) => `<div class="pcc pcn ${i < 2 ? 'pcmx' : ''}" style="--c:${zc(c.z)}">
+      <div class="pcph" style="background-image:url('${c.img}')"><div class="pcsh"></div>
+        <span class="pcpr" style="--pc:${PC(C.prob)}">${C.prob}%</span>
+        <div class="pcnm"><h3>${c.n}</h3></div></div>
       <div class="pcin">
         <p>${c.req}</p>
-        <div class="pcam"><strong>${M(mm(c.imp))}</strong>
-          <div class="pcsd">${c.pr.length > 1 ? c.pr.map(p => `<span><em>${p.sede}</em>${M(mm(p.imp))} · ${p.dur}</span>`).join('') : `<span><em>Plazo</em>${dur(c)}</span>`}</div></div>
-        <div class="pcft">${avatar(fotoDe(c.vend), 44)}<span>${c.vend}</span></div>
-      </div></div>`;
-  $('#pcZ').innerHTML = ZN.map(z => `<div class="pczn ${z.z.toLowerCase()}" style="--c:${ZC(z.z)};--n:${z.l.length}">
-      <div class="pczh"><span><i></i>Zona ${ZL(z.z)}</span><b>${M(mm(z.imp))}</b></div>
-      <div class="pczl">${z.l.map(card).join('')}</div></div>`).join('');
+        <div class="pcrow"><span class="pcz"><i></i>${c.pais && c.z === 'EXTERIOR' ? c.pais : zl(c.z)}</span><strong>${M(c.imp)}</strong></div>
+      </div></div>`).join('');
 
-  DC.enter['porcerrar'] = () => { const s = $('.spc'); s.classList.remove('go'); void s.offsetWidth; later(() => s.classList.add('go'), 350); };
+  /* ---------- franja de consolidación ---------- */
+  // proyección de cierre 2026 = venta adjudicada a noviembre (ADJ) + cierres confirmados + en negociación (sin ponderar)
+  $('#pcK').innerHTML = `<div class="pckk ok"><span class="label">Cierres confirmados</span><b>${M(TA)}</b></div>
+    <div class="pckk ng"><span class="label">En negociación</span><b>${M(TB)}</b></div>
+    <div class="pckk tt"><span class="label">Proyección de cierre 2026</span><b id="pcPr">${M(ADJ + TA + TB)}</b></div>`;
+
+  DC.enter['porcerrar'] = () => { const s = $('.spc'); s.classList.remove('go'); void s.offsetWidth; later(() => s.classList.add('go'), 300); later(() => countUp($('#pcPr'), ADJ + TA + TB, v => M(v), 1100), 1250); };
 })();

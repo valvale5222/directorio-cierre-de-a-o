@@ -74,9 +74,9 @@
 .aggo{color:var(--c);opacity:.7}.aggo svg{width:22px;height:22px}
 .agch{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font:700 14px Inter;background:rgba(167,139,250,.16);color:#DDD6FE;white-space:nowrap;margin-top:2px}
 .agch svg{width:15px;height:15px}
-.agch.pd{background:rgba(245,165,36,.14);color:#FCD58A}
+.agch.nd{background:rgba(245,165,36,.14);color:#FCD58A}
 .agb.mk .agch{background:#E3F8F3;color:var(--teal2)}
-.agb.mk .agch.pd{background:#FFF4E0;color:#B7791F}
+.agb.mk .agch.nd{background:#FFF4E0;color:#B7791F}
 
 /* ferias: ruta horizontal con paradas alternadas
    tres tarjetas arriba (0·2·4) y dos abajo (1·3), todas del mismo ancho (--cw) y dentro del bloque:
@@ -165,8 +165,8 @@
 .agfe>svg{width:28px;height:28px;color:var(--c);flex:none}
 .agfe span,.agsl,.agrl span{display:block;font:700 13px Inter;letter-spacing:.12em;text-transform:uppercase;color:#A9B6D3}
 .agfe b{display:block;font:800 26px/1.15 Poppins;color:#fff;margin-top:2px}
-.agfe.pd{background:rgba(245,165,36,.1);border-color:rgba(245,165,36,.35)}
-.agfe.pd>svg,.agfe.pd b{color:#FCD58A}
+.agfe.nd{background:rgba(245,165,36,.1);border-color:rgba(245,165,36,.35)}
+.agfe.nd>svg,.agfe.nd b{color:#FCD58A}
 .agpp{flex:none;display:flex;flex-direction:column;gap:8px}
 .agpl{display:flex;flex-wrap:wrap;gap:8px}
 .agpg,.agpn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;font:600 16px Inter;white-space:nowrap}
@@ -208,3 +208,35 @@
 /* workshops: la fotografía queda a la derecha y el texto sobre fondo limpio (lectura sin interferencias) */
 .agb.in .agph{width:44%;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 35%,#000 70%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 35%,#000 70%)}
 .agb.in .agw1 .agt small{max-width:60%}
+
+/* ferias: fecha visible en la lista compacta; ferias ancla con destello sutil y periódico en el borde */
+.agb.mk .agcp small{white-space:normal;font-size:16px;color:var(--ink2)}
+.agfc.anc,.agcp button.anc{border-color:rgba(46,196,166,.55);animation:agGlow 4.8s ease-in-out infinite}
+@keyframes agGlow{0%,60%,100%{box-shadow:0 20px 40px -28px rgba(15,23,42,.55),0 0 0 0 rgba(46,196,166,0)}30%{box-shadow:0 20px 40px -28px rgba(15,23,42,.55),0 0 0 2px rgba(46,196,166,.55),0 0 26px 2px rgba(46,196,166,.38)}}
+/* workshops: temas desarrollados / propuestos */
+.agtx{display:flex;flex-direction:column;gap:10px}
+.agtx ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.agtx li{position:relative;padding-left:24px;font:500 20px/1.35 Inter;color:#E2E8F5}
+.agtx li::before{content:"";position:absolute;left:4px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+/* ferias replegadas: tarjetas que ocupan toda la altura del panel, con logo, nombre, ciudad y fecha más grandes */
+.agb.mk .agcp{gap:14px}
+.agb.mk .agcp button{flex:1 1 0;min-height:0;gap:18px;padding:12px 20px;border-radius:18px}
+.agb.mk .agcp .aglg.sm{width:68px;height:68px;border-radius:16px}
+.agb.mk .agcp b{font-size:23px;white-space:normal;line-height:1.15}
+.agb.mk .agcp small{font-size:18px;margin-top:4px}
+.agrs.one{grid-template-columns:1fr}
+
+/* lista compacta: ingreso escalonado al replegarse el bloque */
+.agb.cp .agcp button{animation:agIn .45s var(--ease) both}
+.agb.cp .agcp button:nth-child(1){animation-delay:.42s}
+.agb.cp .agcp button:nth-child(2){animation-delay:.48s}
+.agb.cp .agcp button:nth-child(3){animation-delay:.54s}
+.agb.cp .agcp button:nth-child(4){animation-delay:.60s}
+.agb.cp .agcp button:nth-child(5){animation-delay:.66s}
+/* ferias ancla en la lista compacta: ingreso escalonado + destello sutil y periódico */
+.agb.cp .agcp button.anc{animation:agIn .45s var(--ease) .62s both,agGlow 4.8s ease-in-out 1.2s infinite}
+.agb:not(.cp) .agcp button.anc{animation:agGlow 4.8s ease-in-out infinite}
+/* ferias: solo vista, sin expansión */
+.agb.mk,.agb.mk button,.agb.mk .agf,.agb.mk .agcp button{cursor:default}
+.agb.mk .agf:hover .agfc{transform:translateX(-50%)}
+.agb.mk .agcp button:hover{transform:none}

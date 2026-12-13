@@ -223,3 +223,16 @@
 .dvf.go .dvop:nth-of-type(1){animation-delay:.95s}
 .dvf.go .dvop:nth-of-type(2){animation-delay:1.05s}
 .dvf.go .dvoh{animation:dvIn .45s var(--ease) 1.2s both}
+
+/* revelación editorial de renders y fotografías de obra */
+.dvf.go .dvop{animation:dvRev .85s cubic-bezier(.22,1,.36,1) both}
+@keyframes dvRev{from{clip-path:inset(0 100% 0 0);opacity:.5}to{clip-path:inset(0 0 0 0);opacity:1}}
+/* Inversiones La Luz y Agroberries entran al mismo tiempo */
+.dvf.go .dvop:nth-of-type(1),.dvf.go .dvop:nth-of-type(2){animation-delay:.95s}
+/* detalle de cliente: misma estructura completa para todos (sin recortes cuando hay dos indicadores o texto largo) */
+.dvxd{gap:18px;overflow:hidden}
+.dvxp{font-size:20px;line-height:1.4}
+.dvob{flex:none;padding:20px 26px;gap:24px}
+.dvob strong{font-size:56px}
+.dvob p{font-size:20px;line-height:1.35}
+.dvob em{font-size:30px;padding:6px 16px}

@@ -83,3 +83,19 @@
 .lbx.on{opacity:1;pointer-events:auto;cursor:zoom-out}
 .lbx img{max-width:100%;max-height:100%;object-fit:contain;border-radius:16px;box-shadow:0 40px 90px -30px rgba(0,0,0,.8);background:#fff;cursor:default}
 .lbx .x{position:absolute;top:28px;right:34px;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
+
+/* sin bloque SMART: los objetivos ocupan todo el alto disponible */
+.s8 .body{grid-template-rows:1fr}
+.s8 .mx{padding:14px 30px}
+.s8 .orow{padding:14px 12px}
+.s8 .orow .oi{width:74px;height:74px;border-radius:20px}
+.s8 .orow .oi svg{width:36px;height:36px}
+.s8 .orow .on1{font-size:30px}
+.s8 .orow .ov{font-size:30px}
+.s8 .orow .pc{font-size:46px}
+.s8 .lap .tk{height:30px;border-radius:15px}
+.s8 .mxh,.s8 .orow{grid-template-columns:80px 1.1fr 160px 170px 1.5fr 160px 190px}
+
+/* vista general de objetivos integrada al slide: sin panel contenedor */
+.s8 .mx{background:none;border:0;box-shadow:none;border-radius:0;padding:0}
+.s8 .mx::before,.s8 .mx::after{display:none}

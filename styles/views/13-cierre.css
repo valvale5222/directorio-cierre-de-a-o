@@ -1,104 +1,35 @@
-/* ============ 12 · CIERRE ESTRATÉGICO · dos pilares fotográficos (expansión 70/30) ============ */
-.s11{padding:0;background:var(--bg)}
-.s11 .ph{position:absolute;inset:0;background:url(../../assets/img/cover.jpg) center/cover;opacity:.08;filter:grayscale(.5)}
-.s11 .sh{position:absolute;inset:0;background:radial-gradient(1200px 700px at 50% 55%,rgba(241,245,249,.55),rgba(241,245,249,.97) 75%)}
-.s11 .wrap{position:absolute;inset:104px 96px 84px;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink)}
-.s11 .eyebrow{justify-content:center}
-.s11 .eyebrow::before{content:"";width:60px;height:2px;background:var(--frost);border-radius:2px}
-.s11 h2{font:800 70px/1.05 Poppins;letter-spacing:-.035em;margin-top:16px;color:var(--ink);transition:font-size .6s var(--ease),margin .6s var(--ease)}
-.s11 h2 span{display:block;background:linear-gradient(100deg,var(--teal2) 0%,#1E9BD7 55%,#7C5CF0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-/* con un pilar expandido el titular se compacta para ceder altura */
-.s11 .wrap.ex h2{font-size:44px;margin-top:8px}
-.s11 .wrap.ex h2 span{display:inline;margin-left:14px}
-
-/* dos columnas con perspectiva compartida, levemente giradas hacia el centro */
-.ax3{flex:1;min-height:0;width:100%;margin-top:36px;display:flex;gap:24px;perspective:2200px;perspective-origin:50% 40%;transition:margin .6s var(--ease);
-  container-type:inline-size;--avail:calc(100cqw - 24px)}
-.wrap.ex .ax3{margin-top:22px}
-.axc{position:relative;flex:1 1 0;min-width:0;border-radius:30px;background:#0B1736;box-shadow:0 34px 70px -40px rgba(6,13,34,.85);text-align:left;overflow:hidden;cursor:pointer;color:#fff;
-  transform-style:preserve-3d;transition:flex .8s var(--ease),transform .8s var(--ease),box-shadow .45s;outline:none}
-.axc::after{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--c);z-index:5}
-.axc.p0{transform:rotateY(5deg);transform-origin:100% 50%}
-.axc.p1{transform:rotateY(-5deg);transform-origin:0 50%}
-.ax3:not(.sel) .axc:hover,.ax3:not(.sel) .axc:focus-visible{transform:rotateY(0) translateZ(24px);box-shadow:0 44px 80px -34px color-mix(in srgb,var(--c) 70%,#060D22)}
-/* fotografía de fondo + velo para el mensaje */
-.axbg{position:absolute;inset:0;background:#13245A center/cover;transform:scale(1.06);transition:transform 6s var(--ease),filter .6s}
-.axc:hover .axbg{transform:scale(1.12)}
-.axsh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,13,34,.15) 0%,rgba(6,13,34,.55) 45%,rgba(6,13,34,.94) 100%),linear-gradient(90deg,color-mix(in srgb,var(--c) 22%,transparent),transparent 60%)}
-
-/* columna en vista general (50 %): mensaje protagonista sobre la fotografía */
-.axf,.axv{position:absolute;top:0;bottom:0;left:0;display:flex;flex-direction:column;justify-content:flex-end;transition:opacity .4s}
-.axf{width:calc(var(--avail) / 2 - 2px);padding:44px 48px 42px}
-.axc .n{position:absolute;right:34px;top:20px;font:800 120px/1 Poppins;-webkit-text-stroke:2px color-mix(in srgb,var(--c) 75%,transparent);color:transparent;opacity:.85}
-.axc .ai{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 26%,rgba(6,13,34,.4));backdrop-filter:blur(8px);color:var(--c);flex:none;border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
-.axc .ai svg{width:36px;height:36px}
-.axf h3{font:800 76px/1 Poppins;letter-spacing:-.035em;margin-top:22px;color:#fff;text-shadow:0 10px 30px rgba(0,0,0,.35)}
-.axf p{font:500 30px/1.38 Inter;color:#DCE6F7;margin-top:16px;max-width:760px}
-.axc ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.axc li{padding:8px 16px;border-radius:999px;font:700 17px Inter;color:#fff;background:rgba(255,255,255,.1);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);backdrop-filter:blur(6px)}
-.axgo{margin-top:22px;display:inline-flex;align-items:center;gap:8px;font:700 19px Inter;color:var(--c)}
-.axgo svg{width:19px;height:19px;transition:transform .3s}
-.axc:hover .axgo svg{transform:translateX(4px)}
-
-/* expansión 70/30: el pilar elegido ocupa el 70 %, el otro queda al 30 % con su foto y mensaje */
-.ax3.sel .axc{flex:3 1 0}
-.ax3.sel .axc.on{flex:7 1 0;transform:none;cursor:default;box-shadow:0 44px 90px -40px rgba(6,13,34,.75)}
-.ax3.sel .axc.lf{transform:rotateY(10deg);transform-origin:100% 50%}
-.ax3.sel .axc.rt{transform:rotateY(-10deg);transform-origin:0 50%}
-.ax3.sel .axc:not(.on):hover{transform:rotateY(0)}
-.axv{width:calc(var(--avail) * .3 - 2px);padding:34px 32px 34px;opacity:0;pointer-events:none}
-.axv h3{font:800 46px/1.02 Poppins;letter-spacing:-.03em;margin-top:18px}
-.axv p{font:500 20px/1.4 Inter;color:#DCE6F7;margin-top:10px}
-.ax3.sel .axc .axf{opacity:0;pointer-events:none}
-.ax3.sel .axc:not(.on) .axv{opacity:1;transition-delay:.3s}
-.ax3.sel .axc.on .axbg{filter:blur(2px) brightness(.6)}
-
-/* pilar expandido (70 %): galería con reproducción automática + mensaje */
-.axx{position:absolute;top:0;bottom:0;left:0;width:calc(var(--avail) * .7 - 2px);display:grid;grid-template-columns:1.75fr 1fr;opacity:0;pointer-events:none;z-index:3}
-.axc.on .axx{pointer-events:auto}
-.axx.in{animation:axIn .6s var(--ease) .3s forwards}
-@keyframes axIn{from{opacity:0}to{opacity:1}}
-.axc:not(.on) .axx{animation:none;opacity:0}
-.axg{position:relative;min-width:0;overflow:hidden;background:#0B1736}
-.axs{position:absolute;inset:0;opacity:0;transition:opacity 1s var(--ease)}
-.axs.on{opacity:1}
-.axs .slot{position:absolute;inset:0;border-radius:0}
-.axb{position:absolute;inset:-30px;background:center/cover;filter:blur(24px) brightness(.5)}
-.axs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.05);transition:transform 5s linear}
-.axs.on img{transform:scale(1)}
-.axdots{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(6,13,34,.5)}
-.axdots button{width:10px;height:10px;border-radius:50%;border:0;background:rgba(255,255,255,.45);transition:.35s var(--ease)}
-.axdots button.on{width:30px;border-radius:6px;background:#fff}
-/* una sola fotografía: completa, sin recortes, sobre su propio fondo difuminado */
-.axg.one .axs img{object-fit:contain}
-/* Diversificación: fotografía principal arriba (ancho completo) + dos complementarias debajo */
-.axg.axm{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.75fr 1fr;gap:8px;background:#060D22}
-.axq{position:relative;overflow:hidden;min-height:0;opacity:0;animation:axM .7s var(--ease) both;animation-delay:calc(var(--k) * 140ms + 380ms)}
-.axq:first-child{grid-column:1 / -1}
-.axq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 6s var(--ease)}
-.axq:hover img{transform:scale(1.05)}
-.axq.sec::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
-@keyframes axM{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
-.axbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.12)}
-.axbar s{display:block;height:100%;width:0;background:var(--c)}
-.axi{padding:34px 32px 30px;display:flex;flex-direction:column;gap:14px;min-width:0;overflow:auto;background:linear-gradient(180deg,rgba(11,23,54,.92),rgba(6,13,34,.97));border-left:1px solid rgba(255,255,255,.08)}
-.axh{display:flex;justify-content:space-between;align-items:center}
-.axh .n2{font:800 48px/1 Poppins;-webkit-text-stroke:1.5px var(--c);color:transparent}
-.axi .ib{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#DCE6F7}
-.axi h3{font:800 52px/1.02 Poppins;letter-spacing:-.03em;color:#fff;margin-top:6px}
-.axi p{font:500 27px/1.42 Inter;color:#DCE6F7}
-/* sin chips: el mensaje queda centrado en la altura libre bajo el encabezado */
-.axi>.ai{margin-top:auto}
-.axi>p{margin-bottom:auto}
-.axi ul{flex-direction:column;flex-wrap:nowrap;margin-top:6px}
-.axi li{border-radius:14px;padding:12px 16px 12px 38px;position:relative;font-size:19px}
-.axi li::before{content:"";position:absolute;left:16px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
-
-.closing{margin-top:auto;padding-top:24px;display:flex;flex-direction:column;align-items:center;gap:18px;transition:gap .6s var(--ease),padding .6s var(--ease)}
-.closing b{font:700 44px/1.1 Poppins;letter-spacing:-.02em;color:var(--ink);transition:font-size .6s var(--ease)}
-.closing b em{font-style:normal;color:var(--teal2)}
-.closing img{height:56px;transition:height .6s var(--ease)}
-.wrap.ex .closing{gap:8px;padding-top:14px}
-.wrap.ex .closing b{font-size:30px}
-.wrap.ex .closing img{height:40px}
-.ax3:not(.sel) .axc .axf{transition-delay:.35s}
+/* ============ 13 · CIERRE · galería infinita a pantalla completa ============ */
+.scr{padding:0;background:#060D22;overflow:hidden}
+/* carrusel: fotografías a altura completa con su proporción natural, sin márgenes ni separaciones */
+.crtk{position:absolute;top:0;left:0;height:100%;display:flex;flex-wrap:nowrap;will-change:transform}
+.crcol{flex:none;width:640px;height:100%;display:grid;grid-template-rows:repeat(3,1fr)}
+.crcol img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:50% 32%}   /* encuadre alto: protege los rostros */
+.crtk.run{animation:crRun var(--d) linear infinite}
+@keyframes crRun{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(var(--w) * -1),0,0)}}
+/* sombreado fijo con el azul de la portada (#060D22): aparece de forma progresiva sobre las fotografías */
+.crsh{position:absolute;inset:-2px;background:rgba(6,13,34,.68);opacity:0}
+.scr.go .crsh{animation:crFade 1.8s ease .7s both}
+/* texto y logo: pequeños, centrados y fijos */
+.crc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;pointer-events:none}
+.crt{font:600 34px/1.1 Poppins;letter-spacing:.04em;color:#fff;opacity:0}
+.crl{height:42px;width:auto;opacity:0}
+.scr.go .crt{animation:crUp 1s cubic-bezier(.22,1,.36,1) 2.1s both}
+.scr.go .crl{animation:crUp 1s cubic-bezier(.22,1,.36,1) 2.5s both}
+@keyframes crFade{from{opacity:0}to{opacity:1}}
+@keyframes crUp{from{opacity:0;translate:0 10px}to{opacity:1;translate:none}}
+@media (prefers-reduced-motion: reduce){.crtk.run{animation:none}.crsh,.crt,.crl{opacity:1}}
+/* misma tipografía del título de la portada; texto y logo con mayor presencia */
+.crt{font:800 92px/1 Poppins;letter-spacing:-.045em}
+.crl{height:104px}
+.crc{gap:30px}
+.crv{position:relative;overflow:hidden;min-height:0}
+.crv i{position:absolute;inset:-20px;background:center/cover;filter:blur(18px) brightness(.85);transform:scale(1.1)}
+.crv img{position:relative;display:block;width:100%;height:100%;object-fit:contain}
+/* entrada más lenta y sutil: las fotografías emergen con un fundido largo y un acercamiento mínimo; luego el azul y, al final, texto y logo */
+.crtk{opacity:0}
+.scr.go .crtk.run{animation:crIn 2.8s cubic-bezier(.25,.6,.3,1) .2s both,crRun var(--d) linear infinite}
+@keyframes crIn{from{opacity:0;scale:1.04}to{opacity:1;scale:1}}
+.scr.go .crsh{animation:crFade 2.6s ease 1.8s both}
+.scr.go .crt{animation:crUp 1.6s cubic-bezier(.22,1,.36,1) 3.6s both}
+.scr.go .crl{animation:crUp 1.6s cubic-bezier(.22,1,.36,1) 4.1s both}
+@media (prefers-reduced-motion: reduce){.crtk{opacity:1}}

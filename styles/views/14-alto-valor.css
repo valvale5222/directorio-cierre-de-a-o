@@ -65,3 +65,17 @@
 .avmo{display:flex;gap:10px;flex-wrap:wrap}
 .avmo span{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;background:#F4F7FA;font:600 17px Inter;color:var(--ink2)}
 .avmo span b{font:700 17px Poppins;color:var(--ink)}
+
+/* ingreso ligeramente más ágil: duraciones y retrasos reducidos (~30 %), mismas curvas suaves */
+.avfl{transition-duration:.75s}
+.avfl b,.avtr em{transition-duration:.4s}
+.avvl{transition-duration:.4s}
+.avcx svg{transition-duration:.5s}
+.avrel{transition-duration:.45s}
+.avbr s{transition-duration:.7s}
+.avRk.go .avr{transition:opacity .35s ease calc(var(--j) * 38ms),transform .35s var(--ease) calc(var(--j) * 38ms),background .25s}
+.avRk.go .avbr s{transition-delay:calc(var(--j) * 38ms + .1s)}
+
+/* énfasis en los clientes de mayor contribución: un único destello suave al terminar el ingreso */
+.avRk.go .avr.t6{animation:avEm 1.3s ease calc(.75s + var(--j) * 60ms) 1}   /* solo los 6 primeros del ranking */
+@keyframes avEm{0%,100%{background-color:transparent}40%{background-color:rgba(46,196,166,.13)}}

@@ -2,6 +2,10 @@
    DATA — configuración y contenido editable de la maqueta
    ========================================================================= */
 const DATA = {
+  // vistas que se mantienen en el proyecto pero no se muestran ni navegan (data-view de cada sección)
+  vistasOcultas: ['metas', 'cartera', 'casos'],
+  // Cierre (vista 13): fotografías «Cierre» de la carpeta Fotos Comercial, en orden de carrusel
+  galeriaCierre: ['assets/img/cierre/cierre-01.jpeg', 'assets/img/cierre/cierre-02.jpg', 'assets/img/cierre/cierre-03.jpeg', 'assets/img/cierre/cierre-04.jpeg', 'assets/img/cierre/cierre-05.jpeg', 'assets/img/cierre/cierre-06.jpeg', 'assets/img/cierre/cierre-07.jpg', 'assets/img/cierre/cierre-08.jpeg', 'assets/img/cierre/cierre-09.jpg', 'assets/img/cierre/cierre-10-v.jpeg', 'assets/img/cierre/cierre-11.jpeg', 'assets/img/cierre/cierre-12.jpg', 'assets/img/cierre/cierre-13.jpg', 'assets/img/cierre/cierre-14.jpg', 'assets/img/cierre/cierre-15.jpg', 'assets/img/cierre/cierre-16.jpg', 'assets/img/cierre/cierre-17.jpg', 'assets/img/cierre/cierre-18.jpg', 'assets/img/cierre/cierre-19.jpg'],
   // corte del histórico de ventas (data/base.js, generado desde DATA_PRODUCT.xlsx)
   corte: BASE.fuente.corte, corteLbl: BASE.fuente.corteLbl, corteDia: BASE.fuente.corteDia,
   meta2026: 30.0,
@@ -55,7 +59,7 @@ const DATA = {
   // Agroberries, In Vitro Lab y San Juan reutilizan imágenes ya cargadas en assets/img/diversificacion/
   evidenciasCaso: {
     'AGROBERRIES PERU S.A.C.':                    { foto:'assets/img/diversificacion/agroberries-obra-1.jpg' },
-    'INVERSIONES SAN JUAN DE LA LUZ S.A.C.':      { foto:'assets/img/diversificacion/hijuelas-render-salas.jpg' },
+    'INVERSIONES SAN JUAN DE LA LUZ S.A.C.':      { foto:'assets/img/proyectos/san-juan-luz-3.jpg' },   // FOTOS PROYECTOS
     'IN VITRO LAB PERU S.A.C':                    { foto:'assets/img/diversificacion/hijuelas-render-laboratorio.jpg' },
     'PROCESOS AGROINDUSTRIALES SOCIEDAD ANONIMA': { foto:'assets/img/proyectos/procesos-agroindustriales.jpg', plano:'assets/img/proyectos/procesos-agroindustriales-plano.jpg' },
     'TAL S.A.':                                   { foto:'assets/img/proyectos/tal.jpg' },
@@ -97,7 +101,13 @@ const DATA = {
     pendientes: ['Fruglobe']
   },
   // Fotografías por proyecto (código PR o nombre del cliente): { 'PRY 2026-0000058': ['assets/img/hitos/sanjuan-1.jpg', …] }
-  fotosHitos: { 'INVERSIONES SAN JUAN DE LA LUZ SAC': ['assets/img/diversificacion/hijuelas-render-salas.jpg', 'assets/img/diversificacion/hijuelas-render-pasillo.jpg'] },
+  // fotografías por cliente (carpeta FOTOS PROYECTOS; *-plano = lámina técnica, se muestra completa sin recortes)
+  fotosHitos: {
+    'INVERSIONES SAN JUAN DE LA LUZ SAC': ['assets/img/proyectos/san-juan-luz-portada-plano.png', 'assets/img/proyectos/san-juan-luz-3.jpg', 'assets/img/proyectos/san-juan-luz-1-plano.png', 'assets/img/proyectos/san-juan-luz-2-plano.png'],
+    'PROSEMBRA SAC': ['assets/img/proyectos/prosembra-metrado-plano.jpg', 'assets/img/proyectos/prosembra-techos-plano.png', 'assets/img/proyectos/prosembra-tunel-plano.png'],
+    'PROCESADORA LARAN SAC': ['assets/img/proyectos/prolan-plano.png'],
+    'LECHE GLORIA SA - GLORIA SA': ['assets/img/proyectos/gloria-plano.png']
+  },
   // Seguimiento transversal propio de un proyecto (vistas 07 y 08), por código PR o cliente: { 'PRY 2026-0000058': { transversal:[…] } }
   gestionHitos: {},
 
@@ -152,7 +162,8 @@ const DATA = {
   // Próximos cierres estratégicos (vista 08 · diciembre). No son ventas registradas: se muestran aparte y no suman.
   proximosCierres: [
     // estado:'cerrado' = cierre confirmado, pendiente de registro en el sistema · sin estado = por cerrar
-    { n:'Emergent Cold Perú', d:'Logro: cierre de dos proyectos en Colombia y Perú por $ 4 MM en conjunto', v:2.35, mes:12, z:'CENTRO', pais:'Perú', rf:'Amoniaco / glicol', vend:'Hugo Escobar', estado:'cerrado' },
+    { n:'Emergent Cold Perú', d:'Logro: cierre de dos proyectos en Colombia y Perú por $ 4 MM en conjunto', v:2.35, mes:12, z:'CENTRO', pais:'Perú', rf:'Amoniaco / glicol', vend:'Hugo Escobar', estado:'cerrado',
+      fotos:['assets/img/proyectos/emergent-1-plano.png', 'assets/img/proyectos/emergent-2-plano.png', 'assets/img/proyectos/emergent-3-plano.png'] },
     { n:'Delice', d:'Planta procesadora de lácteos y derivados (sistema de frío)', v:1.04, mes:12, z:'CENTRO', pais:'Perú', rf:'Freón', vend:'Hugo Escobar' }
   ],
 
@@ -192,14 +203,19 @@ const DATA = {
   agenda2027: {
     talleres: [
       { id:'ws01', code:'WS01', n:'Alineamiento Comercial', lema:'Cómo gestionamos nuestro trabajo como vendedores.', fecha:'10 de diciembre de 2026',
-        grupos:['Ejecutivos comerciales'], personas:['Paula Flores', 'Ana Lucía Adrianzén'],
-        expositor:'Misael Estrada', moderadora:'Valeria Rodríguez', fotos:['assets/img/workshops/ws01.jpg', 'assets/img/workshops/ws01-1.jpg', 'assets/img/workshops/ws01-2.jpg', 'assets/img/workshops/ws01-3.jpg', 'assets/img/workshops/ws01-4.jpg'] },
-      { id:'ws02', code:'WS02', n:'Integración Interáreas', lema:'Cómo nos coordinamos con Arquitectura y Presupuestos.', fecha:'Enero de 2027',
+        grupos:['Ejecutivos comerciales'], personas:['Ana Lucía Adrianzén'],
+        temasLbl:'Temas desarrollados', temas:['Universidad del Frío · Fundamentos básicos.', 'Revisión y debate del flujograma del proceso comercial.', 'Estrategias y técnicas de ventas.'],
+        expositor:'Misael Estrada', moderadora:'Valeria Rodríguez', fotos:['assets/img/workshops/ws01-misael.jpg', 'assets/img/workshops/ws01-1.jpg', 'assets/img/workshops/ws01-2.jpg', 'assets/img/workshops/ws01-3.jpg', 'assets/img/workshops/ws01-4.jpg'] },
+      { id:'ws02', code:'WS02', n:'Integración Interáreas', oculto:true,   // oculto: no se muestra en la agenda lema:'Cómo nos coordinamos con Arquitectura y Presupuestos.', fecha:'Enero de 2027',
         grupos:['Ejecutivos comerciales', 'Arquitectos', 'Presupuestadores'], personas:['Ana Lucía Adrianzén', 'Paula Flores', 'Thalía Borja', 'Pablo Yvala'],
         expositor:'Misael Estrada', moderadora:'Valeria Rodríguez', fotos:['assets/img/workshops/ws02.jpg'] },
-      { id:'ws03', code:'WS03', n:'Sinergia del Grupo', lema:'Cómo nos conectamos y colaboramos entre empresas.', fecha:'Enero de 2027',
+      { id:'ws03', code:'WS02', n:'Sinergia del Grupo', lema:'Cómo nos conectamos y colaboramos entre empresas.', fecha:'Enero de 2027',
         grupos:['Equipos de ventas de todas las empresas del grupo'], personas:['Álvaro Chávez', 'Daniel Fuentes', 'Claudio Valdivia', 'Ricardo Flores', 'Ana Lucía Adrianzén', 'Paula Flores'],
-        expositor:'Misael Estrada', moderadora:'Valeria Rodríguez', fotos:['assets/img/workshops/ws03.jpg'] }
+        expositor:'Misael Estrada', moderadora:'Valeria Rodríguez', fotos:['assets/img/workshops/ws03.jpg'] },
+      { id:'ws04', code:'WS03', n:'Capacitación técnica y comercial', fecha:'Febrero 2027',
+        grupos:['Equipo comercial de Friopacking'], personas:[],
+        temas:['Capacitación técnica y conocimiento de los procesos de nuestros clientes.', 'Fundamentos técnicos de las soluciones de las empresas del Grupo Friopacking.', 'Técnicas de prospección y captación de clientes.', 'Manejo de objeciones comerciales.', 'Defensa de la propuesta económica.'],
+        expositor:'Externo', moderadora:null, fotos:['assets/img/workshops/ws03-capacitacion.jpg'] }   // sin rol de moderadora
     ],
     ferias: [
       { id:'blueberries-lima',     n:'Seminario Internacional Blueberries', ciudad:'Lima', lugar:'Centro de Convenciones', fecha:'10–11 de marzo',
@@ -278,16 +294,24 @@ const DATA = {
   porCerrar: {
     comun: { pais:'Perú', etapa:'Negociación', sistema:'Freón', prob:80, cierre:'Diciembre 2026' },
     clientes: [
-      { z:'NORTE',  n:'Agrícola Blue Gold', req:'Ampliación de nave de proceso de arándanos', vend:'Ricardo Flores', agro:true, img:'assets/img/zonas/arandanos-norte.svg', fotos:[],
+      { z:'NORTE',  n:'Agrícola Blue Gold', req:'Ampliación de nave de proceso de arándanos', vend:'Ricardo Flores', agro:true, img:'assets/img/zonas/arandanos-norte.svg', fotos:['assets/img/proyectos/blue-gold-plano.png'],
         pr:[{ t:'Ampliación de nave de proceso de arándanos', imp:1598895, dur:'6 meses' }] },
-      { z:'CENTRO', n:'Delice', req:'Planta procesadora de lácteos y derivados — Sistema de frío', vend:'Hugo Escobar', agro:false, img:'assets/img/zonas/lacteos.svg', fotos:[],
+      { z:'CENTRO', n:'Delice', req:'Planta procesadora de lácteos y derivados — Sistema de frío', vend:'Hugo Escobar', agro:false, img:'assets/img/zonas/lacteos.svg', fotos:['assets/img/proyectos/delice.png'],
         pr:[{ t:'Planta procesadora de lácteos y derivados — Sistema de frío', imp:1040000, dur:'6 meses' }] },
-      { z:'SUR',    n:'Diamond Bridge', sub:'Ica y Pisco', req:'Acopio de arándanos y ampliación de túneles', vend:'Jhon Rojas', agro:true, img:'assets/img/zonas/arandanos-sur.svg', fotos:[],
+      { z:'SUR',    n:'Diamond Bridge', sub:'Ica y Pisco', req:'Acopio de arándanos y ampliación de túneles', vend:'Jhon Rojas', agro:true, img:'assets/img/zonas/arandanos-sur.svg', fotos:['assets/img/proyectos/diamond-bridge-plano.png'],
         pr:[{ t:'Primera etapa de acopio de arándanos', sede:'Pisco', imp:425126, dur:'6 meses' }, { t:'Ampliación de túneles', sede:'Ica', imp:223711, dur:'4 meses' }] },
-      { z:'SUR',    n:'Sur Export', req:'Packing para acopio y acondicionamiento de arándanos', vend:'Jhon Rojas', agro:true, img:'assets/img/zonas/arandanos-sur.svg', fotos:[],
-        pr:[{ t:'Packing para acopio y acondicionamiento de arándanos', imp:348765.74, dur:'4 meses' }] }
-    ]
+      { z:'SUR',    n:'Sur Export', req:'Packing para acopio y acondicionamiento de arándanos', vend:'Jhon Rojas', agro:true, img:'assets/img/zonas/arandanos-sur.svg', fotos:['assets/img/proyectos/sur-export.png'],
+        pr:[{ t:'Packing para acopio y acondicionamiento de arándanos', imp:348765.74, dur:'4 meses' }] },
+      { z:'EXTERIOR', n:'Montecristi', pais:'República Dominicana', req:'Proyecto exterior', vend:'', agro:false, img:'assets/img/cover.jpg', fotos:['assets/img/proyectos/montecristi-plano.png'],
+        pr:[{ t:'Proyecto exterior', imp:411000, dur:'' }] }
+    ],
+    /* cierres confirmados, pendientes de registro en el sistema: datos desde DATA.ventasPorConfirmar,
+       DATA.proximosCierres y DATA.objetivos (sin duplicar). No suman a la venta adjudicada al corte de noviembre. */
+    confirmados: ['Emergent Cold Perú', 'Fruglobe']
   },
+
+  // Colores de probabilidad de cierre (gráficos, chips, filtros, tabla y leyendas)
+  probColor: { 80:'#22B573', 60:'#F5A524', 40:'#38BDF8', 20:'#94A3B8', 0:'#CBD5E1' },
 
   // Estados compartidos por hitos de gestión y cumplimiento
   estados: { ok:'Realizado', wip:'En implementación', plan:'Programado' }

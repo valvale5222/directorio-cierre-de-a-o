@@ -10,14 +10,19 @@ const DC = {
 };
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const sum = a => a.reduce((x, y) => x + y, 0);
-const later = (fn, ms = 60) => setTimeout(fn, ms);
+// temporizadores de animación: se registran para poder cancelarlos al cambiar de vista (clearLater)
+const _LT = new Set();
+const later = (fn, ms = 60) => { const id = setTimeout(() => { _LT.delete(id); fn(); }, ms); _LT.add(id); return id; };
+const clearLater = () => { _LT.forEach(clearTimeout); _LT.clear(); };
+const RM = matchMedia('(prefers-reduced-motion: reduce)');   // movimiento reducido del sistema
 const MES = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Set','Oct','Nov','Dic'];
 const MESL = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','setiembre','octubre','noviembre','diciembre'];
 const ZONAS = ['NORTE', 'CENTRO', 'SUR'];
 const ZL = z => DATA.zonas[z].lbl, ZC = z => DATA.zonas[z].c;
+const PC = p => DATA.probColor[[80, 60, 40, 20, 0].find(v => (p || 0) >= v)];   // color por tramo de probabilidad
 const EJZ = z => DATA.ejecutivos.find(e => e.zona === z);
 const foto = id => `assets/team/${id}.jpg`;
-const title = s => String(s || '').toLowerCase().replace(/(^|[\s(\/-])([a-záéíóúñ])/g, (m, a, b) => a + b.toUpperCase()).replace(/\bs\.a\.c\.|\bs\.r\.l\.?|\bs\.a\.?(?![a-z])|\b(sac|sa|srl|eirl|iqf|ecla)\b/gi, x => x.toUpperCase());
+const title = s => String(s || '').toLowerCase().replace(/(^|[\s(\/-])([a-záéíóúñ])/g, (m, a, b) => a + b.toUpperCase()).replace(/\bs\.a\.c\.|\bs\.r\.l\.?|\bs\.a\.?(?![a-z])|\b(sac|sa|srl|eirl|iqf|ecla)\b/gi, x => x.toUpperCase()).replace(/\b(\d+)([a-z])\b/g, (m, d, l) => d + l.toUpperCase());   // p. ej. «2m» → «2M»
 const short = s => title(s).replace(/\s+(S\.A\.C\.|S\.A\.|S\.R\.L\.|SAC|SA|Sociedad Anonima)$/, '');
 const hash = s => { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
 const initials = s => title(s).replace(/\b(S\.A\.C\.|S\.A\.|S\.R\.L\.|SAC|SA)\b/g, '').split(/\s+/).filter(w => w.length > 2 || /^[A-Z&]/.test(w)).slice(0, 2).map(w => w[0]).join('').toUpperCase();

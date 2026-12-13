@@ -14,7 +14,6 @@ DC.mount(`
       <div class="mxh"><span></span><span>Objetivo comercial 2026</span><span>Meta</span><span>Resultado</span><span>Avance frente a la meta</span><span style="text-align:right">Cumplimiento</span><span>Estado</span></div>
       <div id="orows" style="flex:1;display:flex;flex-direction:column"></div>
     </div>
-    <div class="smrow" id="smrow"></div>
   </div>
 </section>
 `);
@@ -46,7 +45,7 @@ DC.mount(`
       tot:['TOTAL', '', '', U(sfO), U(sfE), U(sfT), P(pm(OD.sinFrio.proyectos, r => r.oocc + r.eemm))] },
     { num:'04', cat:'Diversificación', n:'Clientes no agro', ic:'factory', c:'#0891B2', t:'n', u:'clientes', meta:OD.noAgro.meta, res:uniq(OD.noAgro.vendidos),
       kv:[['Clientes logrados', `${N(uniq(OD.noAgro.vendidos))} / ${N(OD.noAgro.meta)}`], ['Importe vendido', M(mm(naV))], ['Pipeline no agro', `${N(OD.noAgro.pipeline.length)} oportunidades`], ['Importe pipeline', M(mm(naP))]],
-      tt:'Ventas a clientes nuevos fuera del agro', rows:OD.noAgro.vendidos,
+      tt:'Ventas a clientes nuevos fuera del agro', rows:[...OD.noAgro.vendidos].sort((a, b) => b.imp - a.imp),   // mayor a menor importe
       cols:[{ h:'Cliente', f:r => r.cli }, { h:'Requerimiento', f:r => r.req }, { h:'Zona', f:r => r.zona }, { h:'Importe ($)', r:1, b:1, f:r => U(r.imp) }, { h:'Margen', r:1, f:r => P(r.mg) }],
       tot:['TOTAL', '', '', U(naV), P(pm(OD.noAgro.vendidos, r => r.imp))] },
     { num:'05', cat:'Servicios', n:'Ventas Frioteam', ic:'shield', c:'#7C5CD6', t:'$', meta:mm(OD.frioteam.meta), res:mm(ftV),
@@ -74,24 +73,12 @@ DC.mount(`
     $('#h8').innerHTML = `${N(ok)} de ${N(OBJ.length)} <em>objetivos cumplidos</em>`;
     $('#orows').innerHTML = OBJ.map((o, i) => `<button class="orow ${o.st === 'ok' ? 'hl' : ''}" data-o="${i}" style="--c:${o.c}"><div class="oi">${ic(o.ic)}</div><div class="on1"><small>Objetivo ${o.num} · ${o.cat}</small>${o.n}</div><div class="ov">${fv(o, o.meta)}<small>meta</small></div><div class="ov" style="color:var(--ink)">${fv(o, o.res)}<small>resultado</small></div>
       <div class="lap"><div class="sc"><span>0%</span><span>100%</span></div><div class="tk"><s class="l1" data-w="${Math.min(o.pct, 100)}"></s></div></div>
-      <div class="pc num">${D2(o.pct)}<small>%</small></div><div><span class="st ${o.st}">${o.st === 'ok' ? '●' : '▲'} ${o.stx}</span></div></button>`).join('');
+      <div class="pc num"><span class="pcn" data-v="${o.pct}">${D2(o.pct)}</span><small>%</small></div><div><span class="st ${o.st}">${o.st === 'ok' ? '●' : '▲'} ${o.stx}</span></div></button>`).join('');
     $$('#orows .orow').forEach(b => b.onclick = () => { const o = OBJ[+b.dataset.o];
+
       modal({ c:o.c, flat:true, wide:!!o.rows, ey:`Objetivo ${o.num} · ${o.cat}`, t:o.n,
         sub:`<span class="st ${o.st}">${o.st === 'ok' ? '●' : '▲'} ${o.stx} · ${P(o.pct)}</span>`,
         body:`<div class="okv">${o.kv.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>${o.rows ? otb(o) : ''}` }); });
-    const ring = s => { const R = 46, C = 2 * Math.PI * R; let off = 0, out = `<circle cx="55" cy="55" r="${R}" fill="none" stroke="#EEF2F7" stroke-width="12"/>`;
-      s.comps.forEach(k => { const len = k.w / 100 * C - 3; out += `<circle class="sgm" cx="55" cy="55" r="${R}" fill="none" stroke="${SC[k.st]}" stroke-width="12" data-len="${len}" stroke-dasharray="0 ${C}" stroke-dashoffset="${-off}"/>`; off += k.w / 100 * C; });
-      return `<div class="ring2"><svg viewBox="0 0 110 110">${out}</svg><b>${N(s.adv)}%</b></div>`; };
-    $('#smrow').innerHTML = `<div class="smh a" style="--i:4"><b>Objetivos SMART de gestión</b></div>` +
-      SMART.map((s, i) => `<div class="panel smt a" data-s="${i}" style="--i:${4.5 + i * .4};--c:${s.c}">${ring(s)}<div><div class="sn">SMART ${s.num} · ${s.adv ? `avance ${N(s.adv)}%` : "0% · por ejecutar"}</div><h4>${s.n}</h4><div class="sx">${N(s.comps.filter(k => k.st === 'done').length)} de ${N(s.comps.length)} componentes completados</div></div></div>`).join('');
-    $$('#smrow .smt').forEach(b => b.onclick = () => { const s = SMART[+b.dataset.s];
-      modal({ c:s.c, ey:`Objetivo SMART de gestión · ${s.num}`, t:s.n, sub:s.adv ? s.nota : `<span class="st cr">▲ Por ejecutar · 0%</span> ${s.nota}`,
-        body:`<div class="mgrid" style="grid-template-columns:1.2fr 1fr"><div><div class="label" style="margin-bottom:10px">Componentes ponderados · ${s.adv ? `avance ${N(s.adv)}%` : "0% · por ejecutar"}</div><ul class="mlist">${s.comps.map(k => `<li style="--c:${SC[k.st]}"><span>${k.t}</span><b>${N(k.w)} pts · ${SL[k.st]}</b></li>`).join('')}</ul></div>
-        <div><div class="label" style="margin-bottom:10px">Responsables</div>${s.resp.length ? `<div class="smr">${s.resp.map(r => `<div>${avatar(fotoDe(r), 60, s.c)}<b>${r}</b></div>`).join('')}</div>` : '<div class="note2">Por completar.</div>'}</div></div>
-        <div class="label">Evidencias</div><div class="mev ${s.ev.length ? 'smev' : ''}" style="--n:${Math.max(s.ev.length, 3)}">${s.ev.length ? s.ev.map(f => `<button class="smph" data-src="assets/smart/${f}" style="background-image:url('assets/smart/${f}')" title="Ampliar"><i>${ic('expand')}</i></button>`).join('') : [1,2,3,4].map(() => slot('Evidencia', 'image')).join('')}</div>` });
-      // evidencias: la fotografía (o su icono) se amplía sobre la ficha, sin abrir otra pestaña
-      $$('#mbd .smph').forEach(p => p.onclick = () => lbxOpen(p.dataset.src)); });
-
     /* visor ampliado: capa propia sobre la ficha del objetivo; al cerrarlo, la ficha queda tal como estaba */
     const lbx = document.createElement('div'); lbx.className = 'lbx'; lbx.innerHTML = `<img alt=""><button class="ib x" title="Cerrar (Esc)">${ic('x')}</button>`;
     $('#stage').appendChild(lbx);
@@ -102,10 +89,10 @@ DC.mount(`
     addEventListener('keydown', e => { if (e.key === 'Escape' && lbx.classList.contains('on')) { e.stopImmediatePropagation(); e.preventDefault(); lbxClose(); } }, true);
   }
   // anillos SMART estáticos (sin animación adicional); barras con un solo crecimiento breve
-  $$('#smrow circle.sgm').forEach(c => c.setAttribute('stroke-dasharray', `${c.dataset.len} ${2 * Math.PI * 46}`));
   DC.enter['cumplimiento'] = () => {
     $$('#orows .lap s').forEach(s => { s.style.transition = 'none'; s.style.width = 0; });
     requestAnimationFrame(() => requestAnimationFrame(() => $$('#orows .lap s').forEach(s => { s.style.transition = ''; s.style.width = s.dataset.w + '%'; })));
+    $$('#orows .pcn').forEach((s, i) => later(() => countUp(s, +s.dataset.v, D2, 1100), 120 + i * 70));
     later(confetti, 450);
   };
   DC.leave['cumplimiento'] = () => { const cv = $('.s8 canvas.cft'); if (cv) cv.parentNode.removeChild(cv); };

@@ -1,7 +1,7 @@
 /* ============ 01 · PORTADA ============ */
 .s-cover{padding:0}
 .cover .top .brand{opacity:0}
-.s-cover .ph{position:absolute;inset:0;background:url(../../assets/img/cover.jpg) center/cover;transform:scale(1.1);transition:transform 9s cubic-bezier(.1,.6,.2,1)}
+.s-cover .ph{position:absolute;inset:0;background:url(../../assets/img/portada.png) center/cover;transform:scale(1.1);transition:transform 9s cubic-bezier(.1,.6,.2,1)}
 .s-cover.active .ph{transform:scale(1.02)}
 .s-cover .sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,13,34,.97) 0%,rgba(6,13,34,.9) 38%,rgba(6,13,34,.35) 68%,rgba(6,13,34,.5) 100%),linear-gradient(0deg,rgba(6,13,34,.95) 0%,transparent 40%)}
 .cv{position:absolute;left:120px;top:110px;width:1400px;color:#fff}
@@ -46,3 +46,15 @@
 .acts3 .a3 .d{font-size:18px;margin-top:6px}
 .acts3 .a3{grid-template-columns:1fr;align-items:start;padding:24px 28px}
 .acts3 .a3 .t{white-space:nowrap}
+
+/* entrada cinematográfica: la fotografía emerge (fundido + acercamiento lento) y los títulos aparecen en secuencia */
+.s-cover .ph{opacity:0;transition:opacity 1.3s ease .05s,transform 9s cubic-bezier(.1,.6,.2,1)}
+.s-cover.active .ph{opacity:1}
+.slide.active .cv h1 .y{animation:rise .7s var(--ease) both;animation-delay:.46s}
+/* portada sobre fondo navy: sin bordes claros en los extremos ni destello al aparecer la fotografía */
+#stage.cover{background:#060D22}
+.s-cover{background:#060D22}
+.s-cover .sh{inset:-3px}
+/* el sombreado viaja en la misma capa que la fotografía: sin costuras claras en los bordes a escalas fraccionarias */
+.s-cover .ph{background:linear-gradient(90deg,rgba(6,13,34,.97) 0%,rgba(6,13,34,.9) 38%,rgba(6,13,34,.35) 68%,rgba(6,13,34,.5) 100%),linear-gradient(0deg,rgba(6,13,34,.95) 0%,transparent 40%),url(../../assets/img/portada.png) center/cover}
+.s-cover .sh{display:none}

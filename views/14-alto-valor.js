@@ -61,7 +61,7 @@ DC.mount(`
   /* ---------- ranking en dos columnas ---------- */
   function rank() {
     const half = Math.ceil(AV.length / 2);
-    const rowH = (c, i) => { const t = trOf(c); return `<button class="avr" data-k="${c.k}" style="--c:${t.c};--j:${i}">
+    const rowH = (c, i) => { const t = trOf(c); return `<button class="avr ${i < 6 ? 't6' : ''}" data-k="${c.k}" style="--c:${t.c};--j:${i}">
         <span class="avps num">${String(i + 1).padStart(2, '0')}</span><b>${nm(c.n)}</b>
         <span class="avbr"><s style="--w:${(c.v / MX * 100).toFixed(2)}%"></s></span>
         <strong class="num">${mn(c.v)}</strong><em class="num">${P(c.v / TOT * 100)}</em></button>`; };
@@ -78,8 +78,8 @@ DC.mount(`
     T.forEach(clearTimeout); T = [];
     const tp = $('#avTop'), rk = $('#avRk'), st = ['s1', 's2', 's3', 's4', 's5'];
     tp.classList.remove(...st); rk.classList.remove('go'); void tp.offsetWidth;
-    [[250, 's1'], [650, 's2'], [900, 's3'], [1350, 's4'], [1600, 's5']].forEach(([ms, k]) => T.push(setTimeout(() => tp.classList.add(k), ms)));
-    T.push(setTimeout(() => rk.classList.add('go'), 1500));
+    [[150, 's1'], [450, 's2'], [650, 's3'], [950, 's4'], [1150, 's5']].forEach(([ms, k]) => T.push(setTimeout(() => tp.classList.add(k), ms)));
+    T.push(setTimeout(() => rk.classList.add('go'), 1050));
   }
 
   /* ---------- detalle del cliente: proyectos 2026, importes y ejecutivo ---------- */

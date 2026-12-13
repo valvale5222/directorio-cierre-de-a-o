@@ -129,6 +129,7 @@ DC.mount(`
   function renderFicha() {
     const z = selZ, c = ZC(z);
     $('#fcP').style.setProperty('--c', c);
+    $('#fcP').classList.toggle('zs', selCli == null);   // resumen de zona (jerarquía propia)
     if (selCli == null) {
       // sin cliente seleccionado: resumen de la zona y acceso a su Top 3
       const zt = BASE.zonas[z], t3 = TOP10[z].slice(0, 3), nd = Object.values(dz[z]).filter(v => v >= .005).length, np = PROYS.filter(p => p.z === z).length;
@@ -291,5 +292,9 @@ DC.mount(`
   $('#tBack').onclick = () => { selZ = null; selCli = null; render(true); };
   $('#mapBack').onclick = () => { selCli = null; render(true); };
   seg($('#segMap'), v => { mapMode = v; selDep = null; render(true); });
-  DC.enter['territorio'] = () => { $('#segMap')._place(); render(true); };
+  DC.enter['territorio'] = () => { $('#segMap')._place(); render(true);
+    // iluminación progresiva del mapa: cada zona aparece con el mismo ritmo que su indicador (--i de .zg)
+    if (!RM.matches) $$('.slide[data-view="territorio"] path.dep').forEach(p => { const z = DATA.depZona[p.dataset.dep], i = ZONAS.indexOf(z);
+      if (i >= 0) p.animate([{ opacity: .12 }, { opacity: 1 }], { duration: 650, delay: 80 + (4 + i * .4) * 60 + 120, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }); });
+  };
 })();

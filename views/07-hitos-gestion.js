@@ -51,7 +51,8 @@ DC.mount(`
   // solo hitos concretados: los próximos cierres del pipeline no se muestran en esta vista
   /* ventas confirmadas aún sin datos completos (DATA.ventasPorConfirmar, p. ej. FRUGLOBE): misma ficha, identificada
      como «Confirmado · por registrar». No suman al titular ni a las ventas oficiales; los campos vacíos quedan «Por completar». */
-  (DATA.ventasPorConfirmar || []).filter(x => !x.registrada && x.mes >= 9 && x.mes <= 11).forEach(x => CARDS.push({ st:'pr', manual:true, k: x.k, n: x.n, z: x.z, dep: x.dep || '', v: x.importe,
+  (DATA.ventasPorConfirmar || []).filter(x => !x.registrada && x.mes >= 9 && x.mes <= 11 && x.k !== 'FRUGLOBE')   // Fruglobe se presenta en «Proyectos por cerrar» (diciembre)
+.forEach(x => CARDS.push({ st:'pr', manual:true, k: x.k, n: x.n, z: x.z, dep: x.dep || '', v: x.importe,
     items: [{ id: x.codigo || x.k, t: '', v: x.importe, vend: x.vend, mes: x.mes, ft: (x.fotos && x.fotos.length ? x.fotos : FOT[x.k] || []),
       kv: [['Mes', `${MESL[x.mes - 1]} 2026${x.provisional ? ' · provisional' : ''}`], ['Sistema', x.rf || pend], ['Código', x.codigo || pend], ['Ejecutivo', x.vend || '—']] }] }));
   // importe pendiente: se indica sin cifra
